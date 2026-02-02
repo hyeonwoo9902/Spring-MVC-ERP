@@ -1,0 +1,74 @@
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background: #f8f9fa;
+    margin: 0;
+    padding: 20px;
+    display: flex;
+    justify-content: center; /* 수평 가운데 정렬 */
+    align-items: flex-start; /* 수직 정렬 (필요 시 center로 변경 가능) */
+    min-height: 100vh; /* 화면 전체 높이 */
+}
+.container {
+    max-width: 800px; /* 중앙 정렬을 위한 최대 너비 */
+    width: 100%;
+}
+.document {
+    background: white;
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    border: 1px solid #e0e0e0;
+    display: flex;
+    align-items: flex-start;
+    position: relative;
+}
+.document::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 5px;
+    height: 100%;
+    background-color: #3F91D5;
+    border-radius: 10px 0 0 10px;
+}
+.document-content {
+    margin-left: 20px;
+    width: 100%;
+}
+.document h2 {
+    font-size: 20px;
+    color: #333;
+    margin-bottom: 10px;
+}
+.document p {
+    font-size: 14px;
+    color: #555;
+    margin: 5px 0;
+}
+.document .actions {
+    margin-top: 20px;
+}
+.approve-btn, .reject-btn {
+    padding: 10px 20px;
+    font-size: 14px;
+    font-weight: bold;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+.approve-btn {
+    background-color: #28a745;
+    color: white;
+}
+.approve-btn:hover {
+    background-color: #218838;
+}
+.reject-btn {
+    background-color: #dc3545;
+    color: white;
+}
+.reject-btn:hover {
+    background-color: #c82333;
+}

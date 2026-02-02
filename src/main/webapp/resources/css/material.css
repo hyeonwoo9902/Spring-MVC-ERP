@@ -1,0 +1,82 @@
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background-color: #f4f6f8;
+}
+
+#navbar {
+  margin-bottom: 20px;
+}
+
+/* 메인 컨테이너 */
+.main-container {
+  max-width: 1100px;
+  margin: 0 0 0 260px; /* ✅ 왼쪽에 260px 공간 확보 (사이드바 고려) */
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+/* 검색창 스타일 업그레이드 */
+.search-box {
+  text-align: center;
+  margin-bottom: 50px;
+}
+
+.search-box h1 {
+  color: #3F91D5;
+  margin-bottom: 20px;
+  font-size: 2rem;
+}
+
+.search-box input {
+  width: 80%; /* ✅ 검색창 길이 조금 더 넓게 */
+  padding: 20px; /* ✅ 검색창 높이 키움 */
+  font-size: 1.3rem; /* ✅ 글씨 크기도 업 */
+  border: none;
+  border-radius: 15px;
+  background: #ffffff;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1); /* ✅ 부드러운 그림자 추가 */
+  outline: none; /* ✅ 포커스시 외곽선 제거 */
+  transition: all 0.3s ease;
+}
+
+/* 검색창 포커스 효과 */
+.search-box input:focus {
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15); /* ✅ 포커스 시 살짝 강조 */
+}
+
+/* 좌우 나누기 (grid) */
+.result-wrapper {
+  display: grid;
+  grid-template-columns: 1fr 1fr; /* 50% 50% */
+  gap: 30px;
+  margin-top: 40px;
+}
+
+/* 카드 공통 */
+.card {
+  background: #fff;
+  border-radius: 12px;
+  padding: 24px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  box-sizing: border-box;
+}
+
+/* 카드 제목 */
+.card h2 {
+  color: #3F91D5;
+  font-size: 1.5rem;
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+/* 자재/악세사리 결과 카드 */
+.result-card {
+  background-color: #ffffff;
+  border: 1px solid #d1d5db;
+  border-radius: 10px;
+  padding: 16px;
+  margin-bottom: 16px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+}

@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://www.springframework.org/schema/beans https://www.springframework.org/schema/beans/spring-beans.xsd">
+
+	<bean id="multipartResolver"
+		class="org.springframework.web.multipart.commons.CommonsMultipartResolver" /> <!-- 파일업로드 -->
+
+
+	<bean id="useremployees_daoBean" class="dao.UserEmployeesDAO">
+		<constructor-arg ref="sqlSessionBean" />
+	</bean>
+
+	<bean id="jogic_daoBean" class="dao.JogicDAO">
+		<constructor-arg ref="sqlSessionBean" />
+	</bean>
+
+	<bean id="emc_list_daoBean" class="dao.Emc_listDAO">
+		<constructor-arg ref="sqlSessionBean" />
+	</bean>
+
+	<bean id="vac_list_daoBean" class="dao.VacationDAO">
+		<constructor-arg ref="sqlSessionBean" />
+	</bean>
+
+
+	<bean id="pr_daoBean" class="dao.PurchaseRequestDAO">
+		<constructor-arg ref="sqlSessionBean" />
+	</bean>
+
+	<bean id="unit_daoBean" class="dao.UnitCostDAO">
+		<constructor-arg ref="sqlSessionBean" />
+	</bean>
+
+	<bean id="rma_daoBean" class="dao.RmaDAO">
+		<constructor-arg ref="sqlSessionBean" />
+	</bean>
+
+	<bean id="rd_daoBean" class="dao.RdDAO">
+		<constructor-arg ref="sqlSessionBean" />
+	</bean>
+
+	<bean id="TodoDAO" class="dao.TodoDAO">
+		<constructor-arg ref="sqlSessionBean" />
+	</bean>
+
+	<bean id="sales_daoBean" class="dao.SalesDAO">
+		<constructor-arg ref="sqlSessionBean" />
+	</bean>
+
+	<bean id="btob_daoBean" class="dao.BtobDAO">
+		<constructor-arg ref="sqlSessionBean" />
+	</bean>
+
+	<!-- 구매 -->
+	<bean id="po_daoBean" class="dao.PurchaseOrderDAO">
+		<property name="sqlSession" ref="sqlSessionBean" />
+	</bean>
+
+	<bean id="estimatewriter_daoBean" class="dao.EstimatewriterDAO">
+		<constructor-arg ref="sqlSessionBean" />
+	</bean>
+
+	<bean id="technical_daoBean" class="dao.TechnicalDAO">
+		<constructor-arg ref="sqlSessionBean" />
+	</bean>
+
+	<bean id="visitsupport_daoBean" class="dao.VisitsupportDAO">
+		<constructor-arg ref="sqlSessionBean" />
+	</bean>
+
+	<bean id="saleorder_daoBean" class="dao.SaleorderDAO">
+		<constructor-arg ref="sqlSessionBean" />
+	</bean>
+
+	<bean id="saleorderdet_daoBean" class="dao.SaleorderdetDAO">
+		<constructor-arg ref="sqlSessionBean" />
+	</bean>
+
+	<bean id="model_and_acc_daoBean" class="dao.ModelAndAccDAO">
+		<constructor-arg ref="sqlSessionBean" />
+	</bean>
+
+	<bean id="delivery_daoBean" class="dao.DeliveryDAO">
+		<constructor-arg ref="sqlSessionBean" />
+	</bean>
+
+	<bean id="production_daoBean" class="dao.ProductionDAO">
+		<constructor-arg ref="sqlSessionBean" />
+	</bean>
+ 
+	<bean id="qa_daoBean" class="dao.QaDAO">
+		<constructor-arg ref="sqlSessionBean" />
+	</bean>
+	
+	<bean id="material_daoBean" class="dao.MaterialDAO">
+		<constructor-arg ref="sqlSessionBean"/>
+	</bean>
+	
+</beans>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

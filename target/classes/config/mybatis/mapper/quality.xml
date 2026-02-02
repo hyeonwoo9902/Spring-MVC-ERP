@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="qu">
+
+    <!-- 전체 조회 -->
+    <select id="quality_list" resultType="vo.QualityVO">
+        SELECT
+            QUALITY_CODE,
+            PRODUCT_CODE,
+            USER_ID,
+            INSPECTION_CODE,
+            INSPECTION_DATE,
+            DEFECT_AMOUNT,
+            RESULT,
+            NOTE
+        FROM quality
+        ORDER BY QUALITY_CODE
+    </select>
+
+	 <!-- quality_code로 단건 검색 -->
+    <select id="selectByQualityCode" parameterType="String" resultType="vo.QualityVO">
+        SELECT
+            QUALITY_CODE,
+            PRODUCT_CODE,
+            USER_ID,
+            NSPECTION_CODE,
+            NSPECTION_DATE,
+            RESULT,
+            NOTE
+        FROM quality
+        WHERE QUALITY_CODE = #{quality_code}
+    </select>
+
+    <!-- quality_code로 삭제 -->
+    <delete id="deleteByQualityCode" parameterType="String">
+        DELETE FROM quality
+        WHERE QUALITY_CODE = #{quality_code}
+    </delete>
+	
+</mapper>

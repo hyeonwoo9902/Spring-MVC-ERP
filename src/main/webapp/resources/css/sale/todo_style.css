@@ -1,0 +1,135 @@
+/* /erp/resources/css/todo_style.css */
+
+/* 전체 좌우 컨테이너 */
+.main-container {
+  display: flex;
+  justify-content: center;
+  gap: 100px;
+  margin-top: 100px;
+}
+
+/* 달력 영역 */
+.calendar-container {
+  width: 600px;
+  height: 600px;  /* 높이 고정 */
+}
+
+/* 일정 목록 + 추가 폼 컨테이너 */
+.todo-container {
+  width: 500px;
+  height: 600px; /* 달력 높이와 동일 */
+  display: flex;
+  flex-direction: column;
+}
+
+/* 제목 스타일 */
+.todo-title {
+  margin-bottom: 10px;
+}
+
+/* 일정 목록: 스크롤 영역 */
+#todo-list {
+  flex-grow: 1;
+  overflow-y: auto;
+  padding-right: 10px;
+  /* 스크롤바 숨김 */
+}
+
+/* 크롬, 사파리, 엣지 */
+#todo-list::-webkit-scrollbar {
+  display: none;
+}
+
+/* 파이어폭스 */
+#todo-list {
+  scrollbar-width: none;
+}
+
+/* IE 10+ */
+#todo-list {
+  -ms-overflow-style: none;
+}
+
+/* 일정 개별 항목 스타일 */
+.todo-item {
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  padding: 10px;
+  margin-bottom: 10px;
+  background-color: #f9f9f9;
+}
+
+/* 일정 내용 굵게 */
+.todo-content {
+  font-weight: bold;
+}
+
+/* 일정 추가 폼 */
+#todo-form {
+  flex-shrink: 0;
+  margin-top: 10px;
+  border-top: 1px solid #ccc;
+  padding-top: 10px;
+}
+
+/* 일정 추가 input */
+#todo-form input[type="text"] {
+  width: 80%;
+  padding: 5px;
+  box-sizing: border-box;
+}
+
+/* 등록 버튼 */
+#todo-form button {
+  padding: 5px 10px;
+  margin-left: 10px;
+  cursor: pointer;
+}
+
+/* ✅ 모달 팝업 스타일 */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 9999;
+    top: 0; left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0.5);
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-content {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    width: 400px;
+    position: relative;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+}
+
+.close {
+    position: absolute;
+    top: 10px;
+    right: 20px;
+    font-size: 24px;
+    font-weight: bold;
+    color: #aaa;
+    cursor: pointer;
+}
+
+.close:hover {
+    color: black;
+}
+
+.modal-content form div {
+    margin-bottom: 12px;
+}
+
+.modal-content input,
+.modal-content select {
+    width: 100%;
+    padding: 6px;
+    box-sizing: border-box;
+}
+

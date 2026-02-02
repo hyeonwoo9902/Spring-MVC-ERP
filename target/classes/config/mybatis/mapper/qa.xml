@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="qa">
+    <select id="qa_list" resultType="vo.QaVO">
+        SELECT
+            qa_id,
+            result,
+            test_type,
+            test_date,
+            remark,
+            user_id,
+            model_id
+        FROM qa
+        ORDER BY qa_id DESC
+    </select>
+    
+    <!-- JOIN --> 
+    <select id="qa_list_join" resultType="vo.QaVO">
+        SELECT
+            qa.qa_id,
+            qa.result,
+            qa.test_type,
+            qa.test_date,
+            qa.remark,
+            qa.user_id,
+            qa.model_id,
+            ue.user_name,
+            ue.department_id,
+            uc.cost,
+            uc.unit,
+            uc.procurement
+        FROM qa
+            INNER JOIN user_employees ue
+                ON qa.user_id = ue.user_id
+            INNER JOIN unitcost uc
+                ON qa.model_id = uc.model_id
+        ORDER BY qa.qa_id DESC
+    </select>
+    
+    <insert id="insert" parameterType="vo.QaVO">
+        INSERT INTO qa (qa_id, result, test_type, test_date, remark, user_id, model_id)
+        VALUES (qa_seq.NEXTVAL, #{result}, #{test_type}, #{test_date}, #{remark}, #{user_id}, #{model_id})
+    </insert>
+    
+    <update id="update" parameterType="vo.QaVO">
+        UPDATE qa SET
+            result = #{result},
+            test_type = #{test_type},
+            test_date = #{test_date},
+            remark = #{remark},
+            user_id = #{user_id},
+            model_id = #{model_id}
+        WHERE qa_id = #{qa_id}
+    </update>
+    
+    <delete id="deleteList">
+        DELETE FROM qa WHERE qa_id IN
+        <foreach collection="list" item="id" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>	
+    
+    <select id="selectByDeptId" parameterType="int" resultType="vo.User_employeesVO">
+	    SELECT *
+	    FROM USER_EMPLOYEES
+	    WHERE DEPARTMENT_ID = #{deptId}
+	 </select>
+	
+	<!-- unitcost.xml Mapper에 추가 -->
+	<select id="selectModelList" resultType="vo.UnitCostVO">
+	    SELECT model_id
+	    FROM unitcost
+	    GROUP BY model_id
+	    ORDER BY model_id
+	</select>
+	
+
+    		
+</mapper>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

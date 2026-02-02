@@ -1,0 +1,167 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="m">
+	<select id="material_all" resultType="vo.MaterialStatusVO">
+		select * from
+		VIEW_TOTAL_MATERIAL_STATUS
+	</select>
+	<select id="search_material" resultType="vo.MaterialStatusVO"
+		parameterType="String">
+		SELECT *
+		FROM VIEW_TOTAL_MATERIAL_STATUS
+		WHERE
+		MATERIAL_ID
+		LIKE '%' || #{keyword} || '%'
+		OR MATERIAL_NAME LIKE '%' || #{keyword}
+		|| '%'
+	</select>
+
+	<select id="selectAllAccessoryInventory"
+		resultType="vo.AccInvenForMaterialVO">
+		SELECT
+		model_id,
+		accessories_id,
+		acc_amount,
+		unit,
+		acc_safety_amount,
+		acc_tiq_amount,
+		TO_CHAR(update_date, 'YYYY-MM-DD
+		HH24:MI:SS') AS update_date
+		FROM accessories_inventory
+		ORDER BY
+		model_id, accessories_id
+	</select>
+
+	<!-- 삽입 -->
+	<select id="findAllAccessoryInventory"
+		resultType="vo.AccInvenForMaterialVO">
+		SELECT model_id, accessories_id, acc_amount, unit,
+		acc_safety_amount, acc_tiq_amount,
+		TO_CHAR(update_date, 'YYYY-MM-DD
+		HH24:MI:SS') AS update_date
+		FROM accessories_inventory
+		ORDER BY
+		model_id, accessories_id
+	</select>
+
+	<insert id="saveAccessoryInventory"
+		parameterType="vo.AccInvenForMaterialVO">
+		INSERT INTO accessories_inventory (
+		model_id,
+		accessories_id, acc_amount, unit,
+		acc_safety_amount, acc_tiq_amount,
+		update_date
+		) VALUES (
+		#{model_id}, #{accessories_id}, #{acc_amount},
+		#{unit},
+		#{acc_safety_amount}, #{acc_tiq_amount}, SYSDATE
+		)
+	</insert>
+
+	<update id="updateAccessoryInventoryById"
+		parameterType="vo.AccInvenForMaterialVO">
+		UPDATE accessories_inventory
+		SET acc_amount =
+		#{acc_amount},
+		unit = #{unit},
+		acc_safety_amount = #{acc_safety_amount},
+		acc_tiq_amount = #{acc_tiq_amount},
+		update_date = SYSDATE
+		WHERE model_id
+		= #{model_id}
+		AND accessories_id = #{accessories_id}
+	</update>
+
+	<delete id="deleteAccessoryInventoryByKey" parameterType="map">
+		DELETE
+		FROM accessories_inventory
+		WHERE model_id = #{model_id}
+		AND
+		accessories_id = #{accessories_id}
+	</delete>
+
+	<select id="checkExistById" parameterType="String"
+		resultType="int">
+		SELECT COUNT(*) FROM models WHERE model_id = #{value}
+	</select>
+
+	<select id="checkExistByIdAcc" parameterType="String"
+		resultType="int">
+		SELECT COUNT(*) FROM accessories WHERE accessories =
+		#{value}
+	</select>
+
+	<!-- ✅ 모델 자재 인벤토리 전체 조회 -->
+	<select id="findAllModelInventory"
+		resultType="vo.MaterialInventoryVO">
+		SELECT
+		model_id,
+		month_inv_idx,
+		amount,
+		unit,
+		safety_amount,
+		tiq_amount,
+		TO_CHAR(update_date, 'YYYY-MM-DD HH24:MI:SS') AS update_date
+		FROM inventory
+		ORDER BY model_id, month_inv_idx
+	</select>
+
+	<!-- ✅ 모델 자재 인벤토리 삽입 -->
+	<insert id="saveModelInventory"
+		parameterType="vo.MaterialInventoryVO">
+		INSERT INTO inventory (
+		model_id,
+		month_inv_idx,
+		amount,
+		unit,
+		safety_amount,
+		tiq_amount,
+		update_date
+		) VALUES (
+		#{model_id},
+		#{month_inv_idx},
+		#{amount},
+		#{unit},
+		#{safety_amount},
+		#{tiq_amount},
+		SYSDATE
+		)
+	</insert>
+
+	<!-- ✅ 모델 자재 인벤토리 수정 -->
+	<update id="updateModelInventoryById"
+		parameterType="vo.MaterialInventoryVO">
+		UPDATE inventory
+		SET
+		amount = #{amount},
+		unit = #{unit},
+		safety_amount = #{safety_amount},
+		tiq_amount = #{tiq_amount},
+		update_date = SYSDATE
+		WHERE
+		model_id = #{model_id}
+		AND month_inv_idx = #{month_inv_idx}
+	</update>
+
+	<!-- ✅ 모델 자재 인벤토리 삭제 -->
+	<delete id="deleteModelInventoryByKey" parameterType="map">
+		DELETE FROM inventory
+		WHERE
+		model_id = #{model_id}
+		AND month_inv_idx = #{month_inv_idx}
+	</delete>
+	<!-- 페이징 -->
+	
+	<select id="search_model_paged" resultType="vo.ModelVO" parameterType="map">
+		    SELECT model_id, model_name
+		    FROM model
+		    WHERE model_name LIKE '%' || #{keyword} || '%'
+		    ORDER BY model_name
+		    OFFSET #{offset} ROWS FETCH NEXT #{limit} ROWS ONLY
+	</select>
+	
+</mapper>
+
+

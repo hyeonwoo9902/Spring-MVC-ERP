@@ -1,0 +1,146 @@
+/* vacation_form.css */
+
+body {
+    background: #f5f6fa;
+    font-family: 'Pretendard', 'Apple SD Gothic Neo', Arial, sans-serif;
+    margin: 0;
+    min-height: 100vh;
+    box-sizing: border-box;
+}
+
+.main {
+    display: flex;
+    min-height: 100vh;
+    align-items: flex-start;
+    justify-content: center;
+    background: transparent;
+}
+
+.sidebar {
+    display: none !important;  /* 왼쪽 여백/선 완전 제거 */
+}
+
+form {
+    background: #fff;
+    border-radius: 16px;
+    box-shadow: 0 6px 24px rgba(74, 85, 104, 0.08);
+    padding: 40px 30px 32px 30px;
+    width: 100%;
+    max-width: 420px;
+    margin: 48px 0;
+    border: none;
+    transition: box-shadow .2s;
+}
+
+form:hover {
+    box-shadow: 0 12px 32px rgba(74, 85, 104, 0.14);
+}
+
+h2 {
+    color: #4a5568;
+    margin-bottom: 30px;
+    font-weight: 700;
+    letter-spacing: -.5px;
+    text-align: center;
+}
+
+label {
+    font-weight: 500;
+    color: #4a5568;
+    margin-bottom: 6px;
+    display: block;
+    font-size: 15px;
+}
+
+input[type="text"],
+input[type="date"],
+input[type="number"],
+select,
+textarea {
+    width: 100%;
+    padding: 13px 14px;
+    border: 1.5px solid #d1d5db;
+    border-radius: 8px;
+    margin-bottom: 18px;
+    font-size: 15px;
+    background: #fafbfc;
+    color: #4a5568;
+    outline: none;
+    transition: border 0.2s, box-shadow 0.2s;
+    box-sizing: border-box;
+}
+
+input[type="text"]:focus,
+input[type="date"]:focus,
+input[type="number"]:focus,
+select:focus,
+textarea:focus {
+    border-color: #4a5568;
+    background: #f7fafc;
+    box-shadow: 0 0 0 2px rgba(74, 85, 104, 0.10);
+}
+
+select {
+    appearance: none;
+    background: url('data:image/svg+xml;utf8,<svg fill="gray" height="16" viewBox="0 0 24 24" width="16" xmlns="http://www.w3.org/2000/svg"><path d="M7 10l5 5 5-5z"/></svg>') no-repeat right 14px center/16px 16px;
+}
+
+textarea {
+    resize: vertical;
+    min-height: 70px;
+}
+
+/* 버튼 두개 가로정렬 & 동일크기 */
+.btns-row {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    margin-top: 8px;
+}
+
+.btn {
+    flex: 1 1 0;
+    min-width: 0;
+    height: 48px;
+    font-size: 16px;
+    font-weight: 600;
+    border-radius: 8px;
+    letter-spacing: 0.2px;
+    box-sizing: border-box;
+    border: 1.5px solid #4a5568;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s, color 0.2s, border 0.2s, box-shadow 0.2s;
+    cursor: pointer;
+    padding: 0;
+    margin: 0;
+}
+
+.btn:not(.cancel-btn) {
+    background: #4a5568;
+    color: #fff;
+    box-shadow: 0 2px 6px rgba(74, 85, 104, 0.09);
+}
+
+.cancel-btn {
+    background: #fff;
+    color: #4a5568;
+    box-shadow: none;
+}
+
+.btn:hover, .cancel-btn:hover {
+    background: #232c3d;
+    color: #fff;
+    border: 1.5px solid #232c3d;
+}
+
+@media (max-width: 600px) {
+    .btns-row {
+        flex-direction: column;
+        gap: 10px;
+    }
+    .btn {
+        width: 100%;
+    }
+}

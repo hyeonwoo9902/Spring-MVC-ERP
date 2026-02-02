@@ -1,0 +1,118 @@
+/* --- 메인 컨텐츠 (페이지 전체) --- */
+#main_page {
+    margin-left: 200px; /* sidebar 영역만큼 띄움 */
+    padding: 40px 30px;
+    min-height: 100vh;
+    background: #fff;
+}
+#main_page h2 {
+    margin-bottom: 30px;
+    font-size: 28px;
+    color: #222;
+}
+
+/* --- 신규등록 버튼 스타일 --- */
+#main_page .reg-btn {
+    padding:7px 22px;
+    background:#2851a3;
+    color:#fff;
+    border:none;
+    border-radius:5px;
+    font-size:15px;
+    cursor:pointer;
+    margin-bottom: 18px;
+}
+#main_page .reg-btn:hover {
+    background: #3577cc;
+}
+
+/* --- 테이블 스타일 --- */
+#main_page table {
+    border-collapse: collapse;
+    width: 100%;
+    background: #fafbfc;
+}
+#main_page th, #main_page td {
+    border: 1px solid #ccc;
+    padding: 8px 10px;
+    font-size: 15px;
+    text-align: center;
+}
+#main_page th {
+    background: #ececec;
+    color: #333;
+}
+#main_page tr:nth-child(even) {
+    background: #f6f6f6;
+}
+#main_page a {
+    color: #0a47a1;
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+/* --- 수정/삭제 버튼 스타일 (인라인 배치) --- */
+.btn-group {
+    display: flex;
+    gap: 6px;
+    justify-content: center;
+}
+.btn-edit, .btn-delete {
+    display: inline-block;
+    padding: 6px 16px;
+    font-size: 15px;
+    border: 1px solid #bbb;
+    border-radius: 4px;
+    background: #f7f7f7;
+    color: #1a1a1a;
+    cursor: pointer;
+    transition: background 0.14s, color 0.14s;
+}
+.btn-edit:hover {
+    background: #e4edff;
+    color: #225bce;
+}
+.btn-delete:hover {
+    background: #ffe4e4;
+    color: #d52a3f;
+}
+
+/* --- 모달 스타일 --- */
+#contentModal {
+    display: none;
+    position: fixed;
+    left: 0; top: 0; width: 100vw; height: 100vh;
+    background: rgba(0,0,0,0.3); z-index: 9999;
+}
+#contentModal .modal-box {
+    background: #fff; width: 400px; max-width: 90vw;
+    margin: 120px auto; border-radius: 8px;
+    padding: 24px 26px 32px 26px; position: relative;
+    box-shadow: 0 2px 16px rgba(0,0,0,0.15);
+    min-height: 130px;
+}
+#contentModal h3 {
+    margin-top:0; font-size:20px; color: #2a3543;
+}
+#contentModal .close-btn {
+    position: absolute; right: 18px; top: 14px;
+    font-size: 22px; color: #bbb; background:none; border:none; cursor:pointer;
+}
+#modalContentText {
+    font-size: 16px; color: #222; min-height: 100px; margin: 20px 0 0 0;
+    word-break: break-all;
+}
+#contentModal .modal-footer { text-align: center; }
+#contentModal .modal-footer button {
+    margin-top: 22px; padding: 7px 30px;
+    background: #3F91D5; color: #fff; border: none; border-radius: 6px;
+    font-size: 16px; cursor: pointer;
+}
+
+/* --- 반응형 (옵션) --- */
+@media (max-width: 900px) {
+    #main_page { margin-left: 0; padding: 20px 5px; }
+    #main_page h2 { font-size: 20px; }
+    #main_page th, #main_page td { font-size: 12px; padding: 5px 6px; }
+    #contentModal .modal-box { width: 98vw; min-width: 0; }
+}

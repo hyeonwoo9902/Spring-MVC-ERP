@@ -1,0 +1,25 @@
+@charset "UTF-8";
+.excel_table_wrapper {
+  width: calc(100% - 130px); /* 사이드바가 130px 차지한다면 나머지 영역 */
+  overflow-x: auto;
+  margin-left: 130px;
+}
+
+.excel_like_table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  text-align: center;
+  background-color: #fff;
+}
+
+.excel_like_table th,
+.excel_like_table td {
+  border: 1px solid #ccc;
+  padding: 8px;
+  white-space: nowrap;
+}
+
+.excel_like_table tr:hover {
+  background-color: #f0f8ff;
+}

@@ -1,0 +1,100 @@
+/* saleorder.css */
+
+body { margin: 0; font-family: 'Malgun Gothic', Arial, sans-serif; background: #f8fafc; }
+.main { display: flex; min-height: 100vh; }
+.sidebar { width: 220px; background: #212529; min-height: 100vh; box-shadow: 2px 0 4px rgba(0,0,0,0.02); color: #fff; }
+.content { flex: 1; padding: 40px; }
+h2 { color: #23395d; margin-top:0; letter-spacing: 1px;}
+.table-area { margin-bottom: 55px;}
+table { border-collapse: collapse; width: 100%; background: #fff; border-radius: 12px; box-shadow: 0 1px 8px rgba(60,60,60,0.08); overflow: hidden;}
+th, td { border: none; padding: 10px 8px; text-align: center; font-size:0.97em;}
+th { background: #e9eff8; color: #234; font-weight: 600;}
+tr:nth-child(even) td { background: #f6f7fa; }
+tr:hover td { background: #e1eaff; transition: background 0.2s; }
+
+.btn {
+    border-radius: 7px;
+    border: none;
+    color: #fff;
+    padding: 7px 24px;
+    font-size: 1em;
+    font-weight: 500;
+    box-shadow: 0 2px 8px rgba(80, 80, 120, 0.10);
+    cursor: pointer;
+    transition: background 0.16s, box-shadow 0.2s, transform 0.15s;
+    outline: none;
+}
+.btn:active { transform: scale(0.97);}
+.btn.search {
+    background: linear-gradient(90deg,#4158d0 0%, #2d69b8 100%);
+    margin-left: 6px;
+}
+.btn.search:hover {
+    background: linear-gradient(90deg,#3148b0 0%, #16407d 100%);
+    box-shadow: 0 4px 16px rgba(60,90,180,0.12);
+}
+.btn.add {
+    background: linear-gradient(90deg,#45d65c 0%, #22b67c 100%);
+    margin-right: 8px;
+}
+.btn.add:hover {
+    background: linear-gradient(90deg,#34b848 0%, #179c64 100%);
+    box-shadow: 0 4px 16px rgba(44,160,100,0.11);
+}
+.btn.delete {
+    background: linear-gradient(90deg,#fa6565 0%, #ff3636 100%);
+}
+.btn.delete:hover {
+    background: linear-gradient(90deg,#c92424 0%, #ea1414 100%);
+    box-shadow: 0 4px 16px rgba(230,50,50,0.11);
+}
+.btn.save {
+    background: linear-gradient(90deg,#3462b2 0%, #2157af 100%);
+}
+.btn.cancel {
+    background: #bbb;
+    color: #444;
+}
+.btn.edit {
+    background: linear-gradient(90deg,#ffb300 0%, #ff8400 100%);
+    color: #222;
+}
+.search-box { margin-bottom: 12px; display: flex; align-items: center; gap: 8px; }
+.search-box input, .search-box select {
+    padding: 7px 12px;
+    border: 1.5px solid #b0b0b0;
+    border-radius: 5px;
+    font-size: 1em;
+    outline: none;
+    transition: border 0.15s;
+}
+.search-box input[type="text"] {
+    width: 50%;
+    min-width: 180px;
+}
+.search-box input:focus { border: 1.5px solid #286de7;}
+input[type="text"], input[type="date"], input[type="number"], select {
+    padding:4px 7px;
+    width: 93%;
+    border-radius:5px;
+    border:1px solid #bbb;
+}
+/* 모달 */
+.modal-bg { display:none; position:fixed; top:0; left:0; width:100vw; height:100vh; background:rgba(0,0,0,0.23); z-index:100; }
+.modal { display:none; position:fixed; top:50%; left:50%; transform:translate(-50%,-50%); background:#fff; border-radius:16px; box-shadow:0 10px 32px rgba(30,40,70,0.18); width: 530px; padding:32px 24px; z-index:101; }
+.modal h3 { margin-top:0; }
+.modal label { display:inline-block; width:120px; font-weight:bold; margin-top:8px;}
+.modal input, .modal select { margin-bottom:10px; padding:8px 10px; width:220px;}
+.modal .btn { margin-top:18px;}
+.modal .close-x {
+    float:right; background:none; border:none; color:#aaa;
+    font-size:2.3em; font-weight:bold; cursor:pointer; margin-top:-8px; margin-right:-10px;
+}
+.modal .close-x:hover { color:#e24a4a;}
+.row { display: flex; align-items: center; margin-bottom: 8px;}
+.row label { min-width: 110px;}
+.row input, .row select { flex: 1;}
+@media (max-width:1100px) {
+    .content { padding:10px;}
+    .main { flex-direction:column;}
+}

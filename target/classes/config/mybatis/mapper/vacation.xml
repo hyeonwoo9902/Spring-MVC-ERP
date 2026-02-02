@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+    PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+    "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="v">
+
+    <!-- 전체 목록 조회 -->
+    <select id="vac_list" resultType="vo.VacationVO">
+        SELECT vacation_id,
+               user_id,
+               vac_type,
+               remark,
+               start_date,
+               end_date,
+               total_days     
+        FROM vacation
+        ORDER BY start_date
+    </select>
+
+    <!-- 단건 조회 (수정용) -->
+    <select id="selectByUserId" parameterType="string" resultType="vo.VacationVO">
+        SELECT vacation_id,
+               user_id,
+               vac_type,
+               remark,
+               start_date,
+               end_date,
+               total_days
+        FROM vacation
+        WHERE user_id = #{user_id}
+    </select>
+
+    <!-- 등록 -->
+    <insert id="insert" parameterType="vo.VacationVO">
+        INSERT INTO vacation (
+            vacation_id,
+            user_id,
+            vac_type,
+            remark,
+            start_date,
+            end_date,
+            total_days
+        ) VALUES (
+            SEQ_VACATION_ID.NEXTVAL,
+            #{user_id},
+            #{vac_type},
+            #{remark},
+            #{start_date},
+            #{end_date},
+            #{total_days}
+        )
+    </insert>
+
+    <!-- 수정 -->
+   <update id="update" parameterType="vo.VacationVO">
+	    UPDATE vacation
+	    SET vac_type = #{vac_type},
+	        remark = #{remark},
+	        start_date = #{start_date},
+	        end_date = #{end_date},
+	        total_days = #{total_days}
+	    WHERE vacation_id = #{vacation_id}
+	</update>
+	
+	<delete id="delete" parameterType="int">
+    	DELETE FROM vacation WHERE vacation_id = #{vacation_id}
+	</delete>
+
+
+</mapper>

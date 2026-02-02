@@ -1,0 +1,61 @@
+/* 검색창 전체 영역 */
+.search-box {
+  background-color: #f4f8ff;
+  padding: 20px;
+  border-radius: 10px;
+  border: 1px solid #c7dbf5;
+  margin-bottom: 20px;
+  font-family: 'Noto Sans KR', sans-serif;
+}
+
+/* 검색창 내부 테이블 */
+.search-box table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  color: #333;
+}
+
+/* 셀 여백 및 높이 */
+.search-box td {
+  padding: 8px 10px;
+  vertical-align: middle;
+}
+
+/* 인풋, 셀렉트 스타일 */
+.search-box input[type="text"],
+.search-box input[type="number"],
+.search-box select {
+  padding: 5px 8px;
+  border: 1px solid #b5cce9;
+  border-radius: 4px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* 체크박스 라벨 스타일 */
+.search-box input[type="checkbox"] {
+  margin-right: 5px;
+  transform: scale(1.2);
+}
+
+/* 버튼 공통 스타일 */
+.search-box button {
+  background-color: #4a90e2;
+  color: white;
+  border: none;
+  padding: 7px 14px;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+  font-weight: bold;
+}
+
+.search-box button:hover {
+  background-color: #357acc;
+}
+
+/* 필드 그룹 간격 */
+.search-box td[colspan] {
+  text-align: right;
+}

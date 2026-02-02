@@ -1,0 +1,30 @@
+/* /resources/css/estimatewriter/faq.css */
+
+.faq-board-wrap { max-width: 850px; margin: 40px auto 0; background: #fff; border-radius: 10px; box-shadow: 0 2px 12px #0001; padding: 30px 30px 18px 30px; }
+.faq-title { font-size: 2rem; font-weight: bold; margin-bottom: 18px; }
+table.faq-table { width:100%; border-collapse:collapse; background: #fff; }
+.faq-table th, .faq-table td { padding: 12px 7px; border-bottom: 1px solid #e1e6ea; text-align: center;}
+.faq-table th { background: #f3f7fa; color: #146ec4; font-size: 1.06rem; }
+.faq-table tr:hover { background: #f7fbff; }
+.faq-table .faq-title-cell { text-align:left; }
+.faq-table a.title-link { color: #333; text-decoration: none; font-weight: bold; cursor:pointer; }
+.faq-table a.title-link:hover { color: #1273e4; text-decoration: underline; }
+
+.pagination { text-align: center; margin: 24px 0 0 0; }
+.pagination a, .pagination b {
+    display: inline-block; min-width: 28px; padding: 5px 10px; margin: 0 2px;
+    border-radius: 5px; text-decoration: none; color: #333; background: #f4f4f4;
+    transition: background 0.15s;
+}
+.pagination a:hover { background: #b8deff; color: #0c4fa1; }
+.pagination b { background: #39f; color: #fff; font-weight: bold; }
+
+/* 모달 스타일 */
+.modal-bg { display:none; position:fixed; left:0;top:0;width:100vw;height:100vh;background:rgba(0,0,0,0.5); z-index:9999;}
+.modal-on { display:block !important; }
+.modal-box { background:#fff; width:350px; max-width:97vw; padding:25px 22px 14px 22px; border-radius:13px; position:relative; top:70px; margin:60px auto;}
+.modal-close {position:absolute; right:15px; top:9px; cursor:pointer; font-size:22px;}
+.modal-title { font-weight:bold; font-size:21px; margin-bottom:9px;}
+.modal-info { font-size:0.95rem; color:#666; margin-bottom:6px; }
+.modal-content { min-height:65px; margin-bottom:12px;}
+.modal-label { color:#888; font-size:13px; margin-right:10px;}

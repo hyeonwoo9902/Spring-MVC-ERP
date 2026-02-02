@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="b">
+
+   <select id="btob_list" parameterType="java.util.Map" resultType="vo.BtobVO">
+       select * from b_to_b
+       <trim prefix="where" prefixOverrides="AND | OR">
+           <if test="business_id != null and business_id != ''">
+               AND business_id LIKE '%' || #{business_id} || '%'
+           </if>
+           <if test="user_id != null and user_id != ''">
+               AND user_id LIKE '%' || #{user_id} || '%'
+           </if>
+           <if test="business_name != null and business_name != ''">
+               AND business_name LIKE '%' || #{business_name} || '%'
+           </if>
+           <if test="business_user != null and business_user != ''">
+               AND business_user LIKE '%' || #{business_user} || '%'
+           </if>
+           <if test="business_part != null and business_part != ''">
+               AND business_part = #{business_part}
+           </if>
+            <if test="business_addr != null and business_addr != ''">
+               AND business_addr = #{business_addr}
+           </if>
+           <if test="business_num != null and business_num != ''">
+               AND business_num = #{business_num}
+           </if>
+           <if test="business_deal != null and business_deal != ''">
+               AND business_deal = #{business_deal}
+           </if>
+           <if test="business_country != null and business_country != ''">
+               AND business_country = #{business_country}
+           </if>
+          <if test="business_start != null and business_start != ''">
+               AND business_start = TO_DATE(#{business_start},'YYYY-MM-DD')
+           </if>
+          <if test="remark != null and remark != ''">
+               AND remark LIKE '%' || #{remark} || '%'
+          </if>
+       </trim>
+              order by business_id
+   </select>
+
+
+   <insert id="btob_insert" parameterType="vo.BtobVO">
+    INSERT INTO b_to_b (
+        business_id, user_id, business_name, business_user,
+        business_part, business_addr,
+        business_num, business_deal, business_country, business_start, remark
+    ) VALUES (
+        'BIZ_' || LPAD(B_TO_B_ID.NEXTVAL, 5, '0'), 
+        #{user_id, jdbcType=VARCHAR}, 
+        #{business_name}, 
+        #{business_user},
+        #{business_part}, 
+        #{business_addr},
+        #{business_num}, 
+        #{business_deal}, 
+        #{business_country}, 
+        #{business_start}, 
+        #{remark}
+    )
+</insert>
+
+       <update id="btob_update" parameterType="vo.BtobVO">
+        UPDATE b_to_b SET
+            user_id = #{user_id},
+            business_name = #{business_name},
+            business_user = #{business_user},
+            business_addr = #{business_addr},
+            business_num = #{business_num},
+            business_deal = #{business_deal},
+            business_country = #{business_country},
+            business_start = #{business_start, jdbcType=DATE},
+            remark = #{remark}
+        WHERE business_id = #{business_id}
+       </update>
+
+    <delete id="btob_delete" parameterType="String">
+        DELETE FROM b_to_b WHERE business_id = #{business_id}
+    </delete>
+
+
+   <select id="btob_purchase_list" resultType="vo.BtobVO">
+      select * from b_to_b where BUSINESS_DEAL = '매입'
+   </select>
+   
+   <!-- 사용자 조회 -->
+   <select id="selectUserList" resultType="vo.User_employeesVO">
+    select user_id, user_name, department_id
+    from user_employees
+    where department_id = 50
+    order by user_id
+	</select>
+	
+</mapper>
+
+

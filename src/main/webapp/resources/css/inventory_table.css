@@ -1,0 +1,403 @@
+/* 자재관리 테이블 CSS 스타일 - 역동적 버전 */
+
+/* 기본 테이블 컨테이너 */
+.inventory-table-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 
+        0 4px 20px rgba(0, 0, 0, 0.1),
+        0 8px 32px rgba(0, 0, 0, 0.05);
+    animation: slideInUp 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    position: relative;
+}
+
+.inventory-table-container::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, #ff6b6b, #4ecdc4, #45b7d1, #96ceb4);
+    background-size: 400% 100%;
+    animation: gradientShift 3s ease infinite;
+}
+
+/* 테이블 헤더 */
+.inventory-table-header {
+    background: linear-gradient(135deg, #232323 0%, #404040 100%);
+    color: white;
+    padding: 20px 25px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.inventory-table-header::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+    animation: shimmer 2s infinite;
+}
+
+.inventory-table-header h2 {
+    font-size: 18px;
+    font-weight: 700;
+    margin: 0;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+.table-stats {
+    font-size: 14px;
+    color: #e0e0e0;
+    padding: 6px 12px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 20px;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+/* 테이블 스타일 */
+.inventory-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    font-size: 13px;
+    position: relative;
+}
+
+/* 테이블 헤더 스타일 */
+.inventory-table th {
+    background: linear-gradient(135deg, #232323 0%, #2c2c2c 100%);
+    color: white;
+    padding: 16px 12px;
+    text-align: center;
+    font-size: 13px;
+    font-weight: 600;
+    border-right: 1px solid #404040;
+    border-bottom: 2px solid #404040;
+    white-space: nowrap;
+    position: relative;
+    transition: all 0.3s ease;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+.inventory-table th:hover {
+    background: linear-gradient(135deg, #404040 0%, #2c2c2c 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.inventory-table th:last-child {
+    border-right: none;
+}
+
+/* 메인 그룹 헤더 (입고예정, 출고예정) */
+.inventory-table th[colspan] {
+    background: linear-gradient(135deg, #ff6b6b 0%, #ee5a52 100%);
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    border-bottom: 3px solid #d63031;
+}
+
+.inventory-table th[colspan]:nth-of-type(even) {
+    background: linear-gradient(135deg, #4ecdc4 0%, #00b894 100%);
+    border-bottom: 3px solid #00a085;
+}
+
+/* 테이블 데이터 스타일 */
+.inventory-table td {
+    padding: 14px 12px;
+    text-align: center;
+    font-size: 13px;
+    border-bottom: 1px solid #e0e0e0;
+    border-right: 1px solid #e0e0e0;
+    white-space: nowrap;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+}
+
+.inventory-table td:last-child {
+    border-right: none;
+}
+
+/* 행 호버 효과 */
+.inventory-table tbody tr {
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.inventory-table tbody tr:hover {
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.inventory-table tbody tr:hover td {
+    border-color: #ced4da;
+}
+
+/* 위험 상태 스타일 (안전재고 미달) - 강력한 시각적 효과 */
+.inventory-table .danger {
+    background: linear-gradient(135deg, #ff6b6b 0%, #ee5a52 100%) !important;
+    color: white !important;
+    font-weight: 700 !important;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3) !important;
+    border: 2px solid #d63031 !important;
+    border-radius: 8px !important;
+    position: relative;
+    animation: pulseWarning 2s infinite;
+    box-shadow: 0 0 20px rgba(255, 107, 107, 0.4);
+}
+
+.inventory-table .danger::before {
+    content: '⚠️';
+    position: absolute;
+    top: -8px;
+    right: -8px;
+    font-size: 12px;
+    animation: bounce 1s infinite;
+}
+
+.inventory-table .danger::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(45deg, transparent 30%, rgba(255,255,255,0.2) 50%, transparent 70%);
+    animation: shine 3s infinite;
+}
+
+.inventory-table tr:hover .danger {
+    background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%) !important;
+    transform: scale(1.05);
+    box-shadow: 0 0 25px rgba(231, 76, 60, 0.6);
+}
+
+/* 숫자 데이터 정렬 및 강조 */
+.inventory-table td:nth-child(n+4) {
+    text-align: right;
+    font-family: 'Segoe UI', monospace;
+    font-weight: 600;
+    position: relative;
+}
+
+.inventory-table td:nth-child(n+4):hover {
+    background: linear-gradient(135deg, #74b9ff 0%, #0984e3 100%);
+    color: white;
+    border-radius: 6px;
+    transform: scale(1.1);
+    z-index: 10;
+    box-shadow: 0 4px 12px rgba(116, 185, 255, 0.4);
+}
+
+/* 품명 컬럼 스타일 */
+.inventory-table td:first-child {
+    text-align: left;
+    font-weight: 700;
+    color: #232323;
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+    border-left: 4px solid #232323;
+}
+
+.inventory-table td:first-child:hover {
+    background: linear-gradient(135deg, #232323 0%, #404040 100%);
+    color: white;
+    transform: translateX(5px);
+}
+
+/* 단위 컬럼 스타일 */
+.inventory-table td:nth-child(2) {
+    text-align: center;
+    font-size: 12px;
+    color: #666;
+    background: #f1f3f4;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+/* 날짜 컬럼 스타일 */
+.inventory-table td:nth-child(3) {
+    text-align: center;
+    font-family: 'Segoe UI', monospace;
+    font-size: 12px;
+    background: linear-gradient(135deg, #a29bfe 0%, #6c5ce7 100%);
+    color: white;
+    font-weight: 600;
+}
+
+/* 반응형 테이블 래퍼 */
+.table-responsive {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    position: relative;
+}
+
+/* 스크롤바 스타일 */
+.table-responsive::-webkit-scrollbar {
+    height: 12px;
+}
+
+.table-responsive::-webkit-scrollbar-track {
+    background: linear-gradient(90deg, #f1f1f1, #e0e0e0);
+    border-radius: 6px;
+}
+
+.table-responsive::-webkit-scrollbar-thumb {
+    background: linear-gradient(90deg, #232323, #404040);
+    border-radius: 6px;
+    border: 2px solid #f1f1f1;
+}
+
+.table-responsive::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(90deg, #404040, #232323);
+}
+
+/* 빈 테이블 상태 */
+.empty-table {
+    padding: 80px 20px;
+    text-align: center;
+    color: #666;
+    background: linear-gradient(135deg, #fafafa 0%, #f0f0f0 100%);
+    position: relative;
+}
+
+.empty-table::before {
+    content: '📋';
+    font-size: 48px;
+    display: block;
+    margin-bottom: 20px;
+    opacity: 0.3;
+    animation: float 3s ease-in-out infinite;
+}
+
+.empty-table p {
+    font-size: 16px;
+    margin: 0;
+    color: #999;
+    font-weight: 500;
+}
+
+/* 애니메이션 효과 */
+@keyframes slideInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes gradientShift {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+}
+
+@keyframes shimmer {
+    0% { left: -100%; }
+    100% { left: 100%; }
+}
+
+@keyframes pulseWarning {
+    0%, 100% { 
+        box-shadow: 0 0 20px rgba(255, 107, 107, 0.4);
+        transform: scale(1);
+    }
+    50% { 
+        box-shadow: 0 0 30px rgba(255, 107, 107, 0.8);
+        transform: scale(1.02);
+    }
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-5px); }
+}
+
+@keyframes shine {
+    0% { transform: translateX(-100%); }
+    100% { transform: translateX(100%); }
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+}
+
+/* 반응형 디자인 */
+@media (max-width: 1200px) {
+    .inventory-table-container {
+        max-width: 100%;
+        margin: 0 10px;
+    }
+    
+    .inventory-table th,
+    .inventory-table td {
+        padding: 12px 8px;
+        font-size: 12px;
+    }
+}
+
+@media (max-width: 768px) {
+    .inventory-table-container {
+        margin: 0 5px;
+        border-radius: 8px;
+    }
+    
+    .inventory-table th,
+    .inventory-table td {
+        padding: 10px 6px;
+        font-size: 11px;
+    }
+    
+    .inventory-table-header {
+        padding: 15px 20px;
+    }
+    
+    .inventory-table-header h2 {
+        font-size: 16px;
+    }
+}
+
+/* 프린트 스타일 */
+@media print {
+    .inventory-table-container {
+        box-shadow: none;
+        max-width: 100%;
+    }
+    
+    .inventory-table th {
+        background: #232323 !important;
+        color: white !important;
+        -webkit-print-color-adjust: exact;
+    }
+    
+    .inventory-table .danger {
+        background: #ff6b6b !important;
+        color: white !important;
+        -webkit-print-color-adjust: exact;
+    }
+    
+    /* 애니메이션 비활성화 */
+    * {
+        animation-duration: 0s !important;
+        animation-delay: 0s !important;
+        transition-duration: 0s !important;
+        transition-delay: 0s !important;
+    }
+}

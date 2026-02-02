@@ -1,0 +1,101 @@
+ body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: #f8f9fa;
+    }
+
+    .main {
+      display: flex;
+      height: 100vh;
+    }
+
+    .sidebar {
+      width: 220px;
+      background-color: #232323;
+      color: #fff;
+      height: 100vh;
+      flex-shrink: 0;
+      box-shadow: 2px 0 6px rgba(0,0,0,0.2);
+      overflow-y: auto;
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    .sidebar::-webkit-scrollbar {
+      display: none;
+    }
+
+    .logo-container {
+      padding: 20px;
+      text-align: center;
+    
+    }
+
+    .logo-container img {
+      max-width: 120px;
+      height: auto;
+      cursor: pointer;
+    }
+
+    .sidebar ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+	.sidebar > ul > li {
+	  margin-bottom: 20%;
+	}
+
+    .sidebar ul li {
+      border-bottom: none;
+    }
+
+    .menu-toggle {
+      color: #fff;
+      cursor: pointer;
+      padding: 10px 55px;
+      font-size: 15px;
+      font-weight: 600;
+    }
+
+    .menu-toggle:hover {
+      background-color: rgba(255,255,255,0.08);
+    }
+
+    .sidebar ul ul {
+      display: none;
+      padding-left: 18px;
+    }
+
+    .sidebar ul ul li {
+      padding: 8px 0;
+      border: none;
+    }
+
+    .sidebar ul ul li a {
+      color: #ddd;
+      display: block;
+      padding: 0px 35px;
+      font-size: 13px;
+      font-weight: 400;
+      text-decoration: none;
+    }
+
+    .sidebar ul ul li a:hover {
+      color: #fff;
+      font-weight: 500;
+    }
+
+    .sidebar ul ul li a.active {
+      color: #fff;
+      font-weight: bold;
+      background-color: rgba(255,255,255,0.08);
+      padding-left: 5px;
+    }
+
+    .content {
+      flex: 1;
+      padding: 20px;
+      overflow-y: auto;
+    }

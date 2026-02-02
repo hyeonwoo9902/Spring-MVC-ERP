@@ -1,0 +1,85 @@
+@charset "UTF-8";
+
+		@charset "UTF-8";
+
+body {
+  background: #f8f9fa;
+  color: #232323;
+  font-family: "Segoe UI", sans-serif;
+}
+
+/* 제목바 */
+.page-titlebar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #4a5568;
+  color: #fff;
+  padding: 12px 20px;
+  border-radius: 4px 4px 0 0;
+  height: 56px;
+}
+
+.page-titlebar h2 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: bold;
+}
+
+/* 버튼 그룹 */
+.page-titlebar .btn-group {
+  display: flex;
+  gap: 10px;
+}
+
+.page-titlebar .btn-group button {
+  background: none;
+  border: none;
+  color: #fff;
+  font-size: 15px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 10px;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.page-titlebar .btn-group button:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 4px;
+}
+
+/* 테이블 */
+.table-wrap {
+  margin-top: 10px;
+  border: 1px solid #ccc;
+  background: #fff;
+  max-height: 450px;
+  overflow-y: auto;
+}
+
+.table-wrap table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.table-wrap th,
+.table-wrap td {
+  border: 1px solid #aaa;
+  padding: 8px;
+  text-align: center;
+}
+
+.table-wrap thead {
+  background: #f1f1f1;
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+
+tr.row-clickable:hover {
+  background: #f5f7fa;
+  cursor: pointer;
+}

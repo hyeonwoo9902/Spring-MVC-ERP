@@ -1,0 +1,79 @@
+@charset "UTF-8";
+
+    body {
+      font-family: "Segoe UI", sans-serif;
+      background: #f8f9fa;
+      color: #232323;
+      margin: 0;
+      padding: 0;
+    }
+
+    #main {
+      display: flex;
+      min-height: 100vh;
+    }
+
+    .sidebar {
+      width: 220px;
+      background: #e9ecef;
+    }
+
+    .content {
+      flex: 1;
+      padding: 20px;
+    }
+
+    .page-titlebar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #4a5568;
+      color: #fff;
+      padding: 12px 20px;
+      border-radius: 4px 4px 0 0;
+      margin-bottom: 20px;
+    }
+
+    .page-titlebar button {
+      background: none;
+      border: none;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    form input[type="date"],
+    form input[type="text"] {
+      padding: 6px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      font-size: 13px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+    }
+
+    .data-table th,
+    .data-table td {
+      border: 1px solid #ccc;
+      padding: 6px;
+      text-align: center;
+    }
+
+    .data-table th {
+      background: #f1f1f1;
+    }
+
+    .data-table tr:hover {
+      background: #f9f9f9;
+    }

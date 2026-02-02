@@ -1,0 +1,90 @@
+@charset "UTF-8";
+body {
+  font-family: "Segoe UI", sans-serif;
+  background: #f8f9fa;
+  color: #232323;
+  margin: 0;
+  padding: 0;
+}
+
+/* 상단 타이틀바 */
+.emc-headerbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #4a5568;
+  color: #fff;
+  padding: 12px 20px;
+  border-radius: 4px 4px 0 0;
+}
+.emc-headerbar h2 {
+  margin: 0;
+  font-size: 18px;
+}
+.emc-headerbar a {
+  background: none;
+  border: none;
+  color: #fff;
+  font-size: 16px;
+  text-decoration: none;
+  cursor: pointer;
+}
+.emc-headerbar a:hover {
+  text-decoration: underline;
+}
+
+/* 테이블 래퍼 */
+.table-wrapper {
+  margin-top: 8px;
+  background: #fff;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  max-height: 320px;        /* 높이 줄임 */
+  overflow-y: auto;
+  overflow-x: auto;
+  position: relative;
+}
+
+/* 표 스타일 */
+.table-wrapper table {
+  border-collapse: collapse;
+  width: 100%;
+  min-width: 600px;         /* 최소 너비 줄임 */
+}
+.table-wrapper th,
+.table-wrapper td {
+  border: 1px solid #ddd;
+  padding: 6px 8px;         /* 셀 패딩 줄임 */
+  font-size: 13px;          /* 폰트 크기 줄임 */
+  text-align: center;
+  white-space: nowrap;
+}
+.table-wrapper thead th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: #f1f1f1;
+  font-weight: bold;
+}
+.table-wrapper tr {
+  background: #fff; /* 홀짝 구분 없이 흰색 */
+}
+
+/* 관리 컬럼 링크 */
+.table-wrapper td a {
+  color: #232323;           /* 요청하신 색상 적용 */
+  text-decoration: none;
+  cursor: pointer;
+}
+.table-wrapper td a:hover {
+  text-decoration: underline;
+}
+
+/* 스크롤바 숨기기 */
+.table-wrapper::-webkit-scrollbar {
+  display: none;
+}
+.table-wrapper {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}

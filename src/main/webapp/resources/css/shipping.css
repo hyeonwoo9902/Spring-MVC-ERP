@@ -1,0 +1,97 @@
+body {
+  background-color: #f4f6fa;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+.container {
+  width: 95%;
+  margin: 50px auto;
+  text-align: center;
+}
+
+.title {
+  font-size: 26px;
+  color: #3F91D5;
+  margin-bottom: 40px;
+}
+
+.search-bar {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 30px;
+}
+
+.search-input {
+  padding: 10px 15px;
+  border-radius: 10px;
+  border: 1px solid #ccc;
+  font-size: 14px;
+  width: 300px;
+}
+
+.search-btn {
+  padding: 10px 20px;
+  background-color: #3F91D5;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.two-column-box {
+  display: flex;
+  justify-content: center;
+  gap: 40px;
+  padding: 40px;
+  background: white;
+  border-radius: 14px;
+  box-shadow: 3px 3px 16px rgba(0, 0, 0, 0.1);
+  margin-bottom: 60px;
+}
+
+.column {
+  flex: 1;
+  text-align: left;
+}
+
+.column label {
+  display: block;
+  margin-bottom: 20px;
+  font-weight: bold;
+}
+
+.column input[type="text"],
+.column input[type="number"],
+.column input[type="date"],
+.column textarea {
+  width: 95%;
+  height: 40px;
+  padding: 8px 10px;
+  margin-top: 6px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 14px;
+}
+
+.column textarea {
+  height: 40px;
+  resize: none;
+}
+
+.save-button {
+  margin-top: 30px;
+  text-align: right;
+}
+
+.save-button button {
+  padding: 15px 40px;
+  background-color: #3F91D5;
+  color: #fff;
+  border: none;
+  border-radius: 12px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}

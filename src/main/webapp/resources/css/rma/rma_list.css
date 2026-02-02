@@ -1,0 +1,122 @@
+@charset "UTF-8";
+body {
+  font-family: "Segoe UI", sans-serif;
+  background: #f8f9fa;
+  color: #232323;
+  margin: 0;
+  padding: 0;
+}
+.main {
+  display: flex;
+  min-height: 100vh;
+}
+.sidebar {
+  width: 220px;
+  background: #e9ecef;
+  border-right: 1px solid #ddd;
+}
+.content {
+  flex: 1;
+  padding: 20px;
+}
+
+/* ===== 제목바 ===== */
+.page-titlebar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #4a5568;
+  color: #fff;
+  padding: 12px 20px;
+  border-radius: 4px 4px 0 0;
+}
+.page-titlebar h2 {
+  margin: 0;
+  font-size: 20px;
+}
+.page-titlebar .btn-group {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.page-titlebar .btn-group button,
+.page-titlebar .btn-group a {
+  background: none; /* 배경 제거 */
+  border: none; /* 테두리 제거 */
+  color: #fff; /* 글씨색 */
+  cursor: pointer;
+  font-size: 18px;
+  padding: 0;
+
+}
+.page-titlebar .btn-group a:hover,
+.page-titlebar .btn-group button:hover {
+  text-decoration: none; /* hover 시 밑줄 제거 */
+}
+
+/* ===== 검색박스 (제목 아래에는 input만) ===== */
+.filter-box {
+  background: #fff;
+  border: 1px solid #ddd;
+  padding: 15px;
+  margin-top: 8px;
+  margin-bottom: 8px;
+}
+.filter-box input[type="text"] {
+  width: 100%;
+  padding: 6px 8px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+
+/* ===== 테이블 ===== */
+.table-wrap {
+  background: #fff;
+  border: 1px solid #ddd;
+  max-height: 500px;
+  overflow-y: auto;
+}
+.table-wrap table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+.table-wrap th,
+.table-wrap td {
+  border: 1px solid #ccc;
+  padding: 6px 8px;
+  text-align: center;
+}
+.table-wrap th {
+  background: #f1f1f1;
+  font-weight: bold;
+}
+.table-wrap tbody tr:hover {
+  background: #f9f9f9;
+}
+.file-name {
+  color: #1565c0;
+  font-weight: bold;
+}
+.link-edit {
+  color: #007bff;
+  text-decoration: none;
+  margin-right: 6px;
+}
+
+.btn-del {
+  background: none;
+  border: none;
+  color: #d9534f;
+  cursor: pointer;
+  font-size: 13px;
+
+}
+.btn-del:hover {
+  text-decoration: none;
+}
+.no-result {
+  padding: 20px;
+  text-align: center;
+  color: #666;
+}

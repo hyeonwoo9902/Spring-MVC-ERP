@@ -1,0 +1,362 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="p">
+
+	<!-- 생산계획 등록 -->
+	<insert id="plan_insert" parameterType="vo.ProductionPlanVO">
+		insert into
+		production_plan values (
+		seq_plan_id.nextval,
+		#{order_id},
+		#{model_id},
+		to_date(#{plan_date},'YYYY-MM-DD'),
+		#{plan_ea},
+		#{user_id},
+		#{remark}
+		)
+	</insert>
+
+	<!-- 해당 주문의 모델들 -->
+	<select id="get_planned_models" parameterType="String"
+		resultType="String">
+		select model_id from production_plan where order_id =
+		#{order_id}
+	</select>
+
+	<!-- 전체 계획 리스트 -->
+	<select id="select_planned_list"
+		resultType="vo.ProductionPlanVO">
+		select * from production_plan order by plan_date desc
+	</select>
+
+	<!-- 생산 완료 여부 포함된 주문 리스트 -->
+	<select id="select_fully_planned_orders"
+		resultType="vo.ProductionPlanVO">
+		select
+		pp.plan_id,
+		pp.order_id,
+		pp.model_id,
+		pp.plan_date,
+		pp.plan_ea,
+		pp.user_id,
+		pp.remark,
+
+		-- 생산 여부 체크
+		case
+		when exists (
+		select 1
+		from production p where p.plan_id = pp.plan_id
+		) then 1
+		else 0
+		end as
+		produced,
+
+		-- 👇 여기 추가!! → 가장 최신 production의 quality_status 조회
+		(
+		select
+		p.quality_status
+		from production p
+		where p.plan_id = pp.plan_id
+		and
+		rownum = 1
+		) as quality_status
+
+		from production_plan pp
+		where pp.order_id
+		in (
+		select od.order_id
+		from sales_ordering so
+		join sales_order_detail od
+		on so.order_id = od.order_id
+		group by od.order_id
+		having count(*) = (
+		select count(distinct model_id)
+		from production_plan p
+		where p.order_id
+		= od.order_id
+		)
+		)
+	</select>
+
+	<!-- 주문 상태를 생산중으로 업데이트 -->
+	<update id="update_order_status_producing" parameterType="int">
+		update
+		sales_ordering
+		set order_status = '생산중'
+		where order_id = (
+		select
+		order_id from production_plan where plan_id = #{plan_id}
+		)
+	</update>
+
+	<!-- plan_id로 단건 조회 -->
+	<select id="selectPlanById" parameterType="int"
+		resultType="vo.ProductionPlanVO">
+		select plan_id, order_id, model_id, plan_date, plan_ea,
+		user_id, remark
+		from production_plan
+		where plan_id = #{plan_id}
+	</select>
+
+	<!-- 생산 등록 -->
+	<insert id="insert_production" parameterType="vo.ProductionVO">
+		insert into
+		production (
+		production_id, plan_id, model_id, production_date,
+		production_ea, status, user_id, remark, quality_status
+		) values (
+		SEQ_PRODUCT_CODE.nextval, #{plan_id}, #{model_id},
+		#{production_date},
+		#{production_ea}, '생산중', #{user_id}, #{remark}, '미정'
+		)
+	</insert>
+
+	<!-- 생산 리스트 -->
+	<select id="production_list" resultType="vo.ProductionVO">
+		select production_id,
+		plan_id, production_date, production_ea, status, model_id
+		from
+		production
+		order by production_date desc
+	</select>
+
+	<!-- 특정 plan_id의 생산 조회 -->
+	<select id="select_production_by_plan_id" parameterType="int"
+		resultType="vo.ProductionVO">
+		select production_id, plan_id, model_id, production_date,
+		production_ea, status, user_id, remark, quality_status
+		from production
+		where plan_id = #{plan_id}
+	</select>
+
+	<!-- 생산 수정 -->
+	<update id="update_production" parameterType="vo.ProductionVO">
+		update production
+		set production_date = to_date(#{production_date}, 'YYYY-MM-DD'),
+		production_ea = #{production_ea},
+		remark = #{remark}
+		where production_id
+		= #{production_id}
+	</update>
+
+	<!-- 생산계획 수정 -->
+	<update id="update_plan" parameterType="vo.ProductionPlanVO">
+		update production_plan
+		set plan_ea = #{plan_ea},
+		plan_date = to_date(#{plan_date},
+		'YYYY-MM-DD'),
+		remark = #{remark}
+		where plan_id = #{plan_id}
+	</update>
+
+	<!-- 가장 마지막 등록된 생산 ID -->
+	<select id="getLatestProductionId" resultType="int">
+		select
+		max(production_id) from production
+	</select>
+
+	<!-- 품질 검사 등록 (정리된 단일 버전) -->
+	<insert id="insertQualityTest" parameterType="vo.QualityTestVO">
+		insert into
+		quality_test (
+		test_id, production_id, test_date, final_result,
+		test_remark
+		) values (
+		seq_quality_test_id.nextval,
+		#{production_id},
+		sysdate,
+		'대기',
+		NULL
+		)
+	</insert>
+
+	<!-- 초기 대기값 전체 등록 -->
+	<insert id="insertInitialTestByProductionId" parameterType="int">
+		insert into quality_test (
+		test_id, production_id, test_date,
+		function_test_result, power_test_result, appearance_test_result,
+		port_test_result, fan_test_result, memory_test_result,
+		storage_test_result, cmos_test_result, assembly_test_result,
+		packing_test_result, final_result, test_remark
+		) values (
+		seq_quality_test_id.nextval,
+		#{production_id},
+		sysdate,
+		'대기','대기','대기','대기','대기','대기','대기','대기','대기','대기',
+		'대기',
+		NULL
+		)
+	</insert>
+
+	<!-- 디테일 등록 -->
+	<insert id="insertQualityTestDetail"
+		parameterType="vo.QualityTestDetailVO">
+		insert into quality_test_detail (
+		test_detail_id,
+		test_id, test_item_name, test_result, test_ea
+		) values (
+		seq_quality_test_detail_id.nextval,
+		#{test_id}, #{test_item_name},
+		#{test_result}, #{test_ea}
+		)
+	</insert>
+
+	<!-- 검사 조회 -->
+	<select id="selectTestByProductionId"
+		resultType="vo.QualityTestVO">
+		select * from quality_test where production_id =
+		#{production_id}
+	</select>
+
+	<select id="selectTestById" parameterType="int"
+		resultType="vo.QualityTestVO">
+		select * from quality_test where test_id = #{test_id}
+	</select>
+	<!-- 디테일 조회 -->
+	<select id="selectDetailByTestId"
+		resultType="vo.QualityTestDetailVO">
+		select * from quality_test_detail where test_id =
+		#{test_id}
+	</select>
+
+	<select id="getLatestTestId" resultType="int">
+		SELECT MAX(test_id) FROM
+		quality_test
+	</select>
+
+	<select id="selectQualityList" resultType="vo.QualityTestVO">
+		select
+		qt.test_id,
+		qt.production_id,
+		qt.test_date,
+		qt.final_result,
+		qt.test_remark
+		from
+		quality_test qt
+		order by
+		qt.test_date desc
+	</select>
+
+	<update id="updateTestDetail"
+		parameterType="vo.QualityTestDetailVO">
+		update quality_test_detail
+		set test_result =
+		#{test_result},
+		test_ea = #{test_ea}
+		where test_detail_id =
+		#{test_detail_id}
+	</update>
+
+	<update id="updateTestRemarkById"
+		parameterType="vo.QualityTestVO">
+		update quality_test
+		set test_remark = #{test_remark}
+		where test_id = #{test_id}
+	</update>
+
+	<select id="selectProductionIdByTestId" resultType="int">
+		select
+		production_id
+		from quality_test
+		where test_id = #{test_id}
+	</select>
+
+	<select id="selectTestsByProductionId"
+		resultType="vo.QualityTestVO">
+		select *
+		from quality_test
+		where production_id =
+		#{production_id}
+	</select>
+
+	<update id="updateProductionQualityStatus"
+		parameterType="vo.ProductionVO">
+		update production
+		set quality_status = #{quality_status}
+		where production_id = #{production_id}
+	</update>
+
+	<select id="selectAccessoriesByModelId" parameterType="String"
+		resultType="vo.AccessoryInventoryVO">
+		SELECT
+		a.accessories,
+		a.accessories_name,
+		a.accessories_info,
+		a.model_id,
+		ai.acc_amount,
+		ai.unit,
+		ai.acc_safety_amount,
+		ai.acc_tiq_amount,
+		ai.update_date
+		FROM accessories a
+		JOIN
+		ACCESSORIES_INVENTORY ai
+		ON a.accessories = ai.accessories_id
+		AND
+		a.model_id = ai.model_id
+		WHERE a.model_id = #{modelId}
+	</select>
+
+	<update id="updateAccessoryInventory" parameterType="map">
+		UPDATE
+		accessories_inventory
+		SET acc_amount = #{newAmount}
+		WHERE accessories_id
+		= #{accessoriesId}
+		AND model_id = #{modelId}
+	</update>
+
+	<update id="updateProductionStatus"
+		parameterType="vo.ProductionVO">
+		UPDATE production
+		SET status = #{status}
+		WHERE plan_id =
+		#{plan_id}
+	</update>
+
+	<update id="updateOrderStatusToComplete" parameterType="int">
+		update
+		sales_ordering
+		set order_status = '생산완료'
+		where order_id = (
+		select
+		order_id from production_plan where plan_id = #{plan_id}
+		)
+	</update>
+
+	<select id="selectPlanIdByProductionId" resultType="int">
+		select
+		plan_id from production where production_id = #{production_id}
+	</select>
+
+	<update id="updatePlanQualityStatus"
+		parameterType="vo.ProductionPlanVO">
+		update production_plan
+		set remark = '품질검사 완료'
+		where
+		plan_id = #{plan_id}
+	</update>
+	<select id="selectInventoryAmountByModelId" resultType="int">
+		SELECT
+		amount FROM inventory WHERE model_id = #{model_id}
+	</select>
+
+	<!-- 재고 업데이트 -->
+	<update id="updateInventoryAmount">
+		UPDATE inventory
+		SET amount = #{amount}
+		WHERE model_id
+		= #{model_id}
+	</update>
+
+	<select id="countNotCompletedProductions" parameterType="int"
+		resultType="int">
+		SELECT COUNT(*)
+		FROM production
+		WHERE plan_id = #{plan_id}
+		AND status != '생산완료'
+	</select>
+</mapper>

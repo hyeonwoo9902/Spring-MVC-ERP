@@ -1,0 +1,68 @@
+.process-container {
+    margin-left: 220px; /* 사이드바 공간 확보 */
+    padding: 40px 36px 36px 36px;
+    min-height: 100vh;
+    background: #f8fafc;
+}
+
+.process-container h2 {
+    font-size: 1.3rem;
+    font-weight: bold;
+    color: #2d4a74;
+    margin-bottom: 18px;
+}
+
+.table-wrap {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.process-table {
+    width: 100%;
+    min-width: 1600px; /* 열 많은 테이블 대응 */
+    border-collapse: collapse;
+    table-layout: fixed;
+    background: #fff;
+    border-radius: 14px;
+    box-shadow: 0 2px 7px rgba(44,61,93,0.06);
+    font-size: 15px;
+    letter-spacing: 0.01em;
+}
+
+.process-table th,
+.process-table td {
+    border: 1px solid #b7c7e2;
+    padding: 10px 8px;
+    text-align: center;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-weight: 400;
+}
+
+.process-table th {
+    background: #f2f7fb;
+    color: #284673;
+    font-weight: 600;
+    height: 46px;
+    font-size: 15px;
+    letter-spacing: 0.01em;
+}
+
+.process-table tbody tr:hover {
+    background: #f6fbff;
+    transition: background 0.15s;
+}
+
+/* REMARK 열 전용: 줄바꿈 + 긴 텍스트 처리 */
+.process-table td.remark {
+    text-align: left;
+    white-space: pre-line !important; /* 줄바꿈 허용 */
+    word-break: break-word;
+    background: #f8fcff;
+    max-width: 600px;
+    min-width: 300px;
+    overflow-x: auto;
+    font-size: 14px;
+    line-height: 1.5;
+}

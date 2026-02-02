@@ -1,0 +1,193 @@
+/* /resources/css/estimatewriter/estimatewriter.css */
+
+html, body {
+    height: 100%;
+}
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background: #fff;
+    font-family: 'Pretendard', '맑은 고딕', Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+}
+header {
+    width: 100%;
+    background: #191919;
+    padding: 0;
+    margin: 0 0 36px 0;
+    min-height: 54px;
+}
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    padding: 0 18px;
+}
+nav {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+.menu {
+    display: flex;
+    gap: 38px;
+}
+.menu a {
+    color: #fff;
+    font-weight: 500;
+    font-size: 17px;
+    text-decoration: none;
+    transition: color 0.2s;
+    padding: 12px 4px;
+}
+.menu a:hover {
+    color: #1ac1e6;
+}
+.btn.login {
+    border: 1.2px solid #222;
+    color: #191919;
+    background: #fff;
+    border-radius: 20px;
+    font-weight: 600;
+    padding: 7px 24px;
+    margin-left: 28px;
+    text-decoration: none;
+    transition: background 0.18s, color 0.18s;
+}
+.btn.login:hover {
+    background: #222;
+    color: #fff;
+}
+.main-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+.estimate-form-wrap {
+    max-width: 680px;
+    margin: 40px auto 60px auto;
+    padding: 38px 36px 28px 36px;
+    background: #fff;
+    border-radius: 10px;
+    box-shadow: 0 2px 16px rgba(0,0,0,0.10);
+}
+.form-label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 10px;
+    color: #222;
+    margin-top: 26px;
+}
+.form-label .star {
+    color: #e84118;
+    font-size: 13px;
+    vertical-align: 2px;
+    margin-left: 3px;
+}
+.form-row {
+    display: flex;
+    gap: 26px;
+    margin-bottom: 16px;
+}
+.form-row .form-col {
+    flex: 1 1 0;
+    min-width: 0;
+}
+.form-info-row {
+    margin-bottom: 8px;
+}
+.form-input {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    padding: 14px 10px;
+    font-size: 15px;
+    background: #fafbfc;
+    margin-bottom: 0;
+    transition: border-color 0.3s;
+    height: 48px;
+}
+.form-input:focus {
+    border-color: #226be2;
+    outline: none;
+    background: #fff;
+}
+.form-textarea {
+    width: 100%;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    padding: 14px 10px;
+    font-size: 15px;
+    background: #fafbfc;
+    margin-bottom: 16px;
+    box-sizing: border-box;
+    height: 108px;
+    min-height: 108px;
+    max-height: 108px;
+    resize: none;
+    overflow-y: auto;
+}
+.form-textarea:focus {
+    border-color: #226be2;
+    outline: none;
+    background: #fff;
+}
+.file-upload-box {
+    background: #fafbfc;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    padding: 12px;
+    margin-bottom: 18px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+.file-upload-box input[type="file"] {
+    border: none;
+}
+.form-privacy {
+    margin: 24px 0 26px 0;
+    font-size: 15px;
+    color: #444;
+}
+.form-privacy input[type="checkbox"] {
+    margin-right: 6px;
+    vertical-align: middle;
+}
+.form-btn-row {
+    text-align: center;
+    margin-top: 12px;
+}
+.form-btn {
+    background: #ed2728;
+    color: #fff;
+    font-size: 17px;
+    border: none;
+    border-radius: 100px;
+    padding: 15px 0;
+    width: 340px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 2px 6px rgba(237, 39, 40, 0.08);
+    transition: background 0.18s;
+}
+.form-btn:hover {
+    background: #c31920;
+}
+@media (max-width: 900px) {
+    .container { max-width: 98vw; }
+    .estimate-form-wrap { padding: 18px 2vw; }
+}
+@media (max-width: 700px) {
+    .estimate-form-wrap { padding: 12px 1vw; }
+    .form-btn { width: 96vw; }
+    .form-row { flex-direction: column; gap: 0; }
+    .form-input { height: 44px; }
+}

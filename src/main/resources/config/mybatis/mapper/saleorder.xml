@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="sal">
+
+    <select id="selectList" resultType="vo.SaleorderVO">
+        SELECT order_id, order_day, shipment_date, order_status, order_type, user_id, business_id, remark
+        FROM sales_ordering
+    </select>
+
+    <insert id="saleorder_insert" parameterType="vo.SaleorderVO">
+        INSERT INTO SALES_ORDERING
+        (order_id, order_day, shipment_date, order_status, order_type, user_id, business_id, remark)
+        VALUES (#{order_id}, #{order_day}, #{shipment_date}, #{order_status}, #{order_type}, #{user_id}, #{business_id}, #{remark})
+    </insert>
+
+    <update id="saleorder_update" parameterType="vo.SaleorderVO">
+        UPDATE sales_ordering
+        SET order_day = #{order_day},
+            shipment_date = #{shipment_date},
+            order_status = #{order_status},
+            order_type = #{order_type},
+            user_id = #{user_id},
+            business_id = #{business_id},
+            remark = #{remark}
+        WHERE order_id = #{order_id}
+    </update>
+
+    <delete id="saleorder_delete" parameterType="string">
+        DELETE FROM sales_ordering WHERE order_id = #{order_id}
+    </delete>
+
+    <select id="getMaxOrderId" resultType="String">
+        SELECT MAX(order_id) FROM sales_ordering
+    </select>
+    <select id="getNextOrderIdNum" resultType="Integer">
+        SELECT max(to_number(substr(order_id, 7))) from sales_ordering
+    </select>
+</mapper>

@@ -1,0 +1,134 @@
+/* 기본 설정 */
+body {
+   font-family: 'Noto Sans KR', sans-serif;
+   background-color: #f4f6f9;
+   margin: 0;
+   padding: 0;
+   color: #333;
+}
+
+#main {
+   display: flex;
+   min-height: 100vh;
+}
+
+/* 제목 영역 */
+.title {
+   padding: 20px 30px 10px;
+   border-bottom: 1px solid #ccc;
+   background-color: #fff;
+}
+
+.title h2 {
+   margin: 0;
+   font-size: 22px;
+   font-weight: bold;
+}
+
+/* 내용 영역 */
+.content {
+   flex-grow: 1;
+   padding: 20px 30px;
+}
+
+/* 상단 필터 영역 */
+.write_content {
+   background-color: #fff;
+   border-radius: 8px;
+   padding: 20px;
+   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+   margin-bottom: 20px;
+}
+
+.top_content {
+   display: flex;
+   flex-wrap: wrap;
+   gap: 15px 30px;
+}
+
+.top_content > div {
+   display: flex;
+   flex-direction: column;
+   min-width: 120px;
+}
+
+.top_content p {
+   margin-bottom: 5px;
+   font-size: 13px;
+   font-weight: 600;
+   color: #333;
+}
+
+.top_content input,
+.top_content select {
+   height: 32px;
+   padding: 5px 8px;
+   border: 1px solid #ccc;
+   border-radius: 4px;
+   font-size: 13px;
+   background-color: #fff;
+   box-sizing: border-box;
+}
+
+/* 버튼 스타일 */
+.btn1 input,
+.btn2 input {
+   background-color: #4a78c2;
+   color: white;
+   border: none;
+   border-radius: 4px;
+   padding: 6px 16px;
+   cursor: pointer;
+   font-size: 14px;
+   font-weight: bold;
+   margin-top: auto;
+}
+
+.btn1 input:hover,
+.btn2 input:hover {
+   background-color: #355fa0;
+}
+
+/* 리스트 영역 */
+.show_content {
+   background-color: #fff;
+   border-radius: 8px;
+   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+   padding: 0;
+   overflow-x: auto;
+}
+
+.show_content table {
+   width: 100%;
+   border-collapse: collapse;
+   table-layout: auto;
+   font-size: 13px;
+}
+
+.show_content thead {
+   background-color: #eff2f7;
+}
+
+.show_content th, .show_content td {
+   padding: 10px 8px;
+   border-bottom: 1px solid #ddd;
+   text-align: center;
+   white-space: nowrap;
+}
+
+.show_content th {
+   font-weight: bold;
+   color: #333;
+}
+
+.show_content tr:hover {
+   background-color: #f0f6ff;
+   cursor: pointer;
+}
+
+/* 반응형 개선 (선택적 적용) */
+@media screen and (max-width: 1200px) {
+   .top_content {
+      flex-direction: column;
+   }
+}

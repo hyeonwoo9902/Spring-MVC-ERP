@@ -1,0 +1,202 @@
+/* ===== 콘텐츠 헤더 ===== */
+.content-header {
+    width: 100%;
+    background-color: #525a6e;
+    color: #fff;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 16px;
+    margin-bottom: 8px;
+    box-sizing: border-box;
+}
+.content-header .title {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 15px;
+    font-weight: 600;
+}
+.content-header .search-btn {
+    background: none;
+    border: none;
+    color: #fff;
+    font-size: 14px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+.content-header .search-btn:hover {
+    text-decoration: underline;
+}
+
+/* ===== 타이틀바 ===== */
+.page-titlebar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #4a5568;
+  color: #fff;
+  padding: 12px 20px;
+  border-radius: 4px 4px 0 0;
+  margin-bottom: 10px;
+}
+
+/* ===== 검색조건 ===== */
+.search-condition {
+    background: #fff;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    padding: 8px 10px;
+    margin-bottom: 8px;
+}
+.search-condition .row {
+    display: grid;
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    gap: 6px 8px;
+    align-items: center;
+    margin-bottom: 6px;
+}
+.search-condition label {
+    font-weight: 600;
+    font-size: 13px;
+    color: #333;
+}
+.search-condition input[type="text"],
+.search-condition input[type="date"],
+.search-condition select {
+    width: 100%;
+    padding: 4px 6px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 13px;
+    box-sizing: border-box;
+}
+.search-condition .chk {
+    grid-column: span 2;
+}
+
+/* ===== 버튼 그룹 ===== */
+.button-group {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    margin-bottom: 10px;
+}
+.button-group input[type="button"] {
+    background: #28a745;
+    color: #fff;
+    border: none;
+    padding: 6px 12px;
+    font-size: 13px;
+    border-radius: 4px;
+    cursor: pointer;
+}
+.button-group input[type="button"]:hover {
+    background: #1e7e34;
+}
+.button-group form input {
+    padding: 5px 8px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 13px;
+    box-sizing: border-box;
+}
+
+/* ===== 테이블 전체 래퍼 ===== */
+.table-wrap {
+    border: 1px solid #ccc;
+    width: 100%;
+    box-sizing: border-box;
+    overflow: hidden;
+}
+
+/* ===== 테이블 헤더 ===== */
+
+.table-header colgroup,
+.table-body colgroup {
+    /* 명시적으로 colgroup이 적용되도록 */
+    width: 100%;
+}
+.table-header th {
+    background-color: #f1f1f1;
+    border: 1px solid #ccc;
+    padding: 6px 4px;
+    text-align: center;
+    white-space: nowrap;
+    box-sizing: border-box;
+}
+
+/* ===== 테이블 바디 스크롤 영역 ===== */
+.scroll-body {
+    display: block;
+    height: 400px;
+    overflow-y: auto;
+    /* 스크롤바 자리 무시 */
+    /* scrollbar-gutter: stable; ← 제거해야 정확히 일치 */
+}
+
+/* ===== 테이블 바디 ===== */
+.table-body {
+    width: 100%;
+    table-layout: fixed;
+    border-collapse: collapse;
+    font-size: 12px;
+}
+.table-body td {
+    border: 1px solid #ddd;
+    padding: 6px 4px;
+    text-align: center;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    box-sizing: border-box;
+}
+.table-body tr:nth-child(even) {
+    background: #f9f9f9;
+}
+.table-body tr:hover {
+    background-color: rgba(0, 123, 255, 0.1);
+}
+
+/* ===== cost_view, cost_new 연결 ===== */
+#cost_view {
+    margin-bottom: 0;
+}
+#cost_new {
+    margin-top: -1px;
+}
+
+/* ===== 입력 요소 ===== */
+.table-body input[type="text"],
+.table-body input[type="number"],
+.table-body select {
+    width: 95%;
+    font-size: 12px;
+    padding: 3px 4px;
+    border: 1px solid #ccc;
+    border-radius: 2px;
+    text-align: center;
+    box-sizing: border-box;
+}
+
+
+	.table-body input[type="checkbox"] {
+	    transform: scale(1.1);
+	}
+	
+	.tab-header { display: flex; border-bottom: 2px solid #ddd; margin-bottom: 10px; }
+	.tab-btn {
+	            padding: 10px 20px; border: none; background: #f1f1f1;
+	            cursor: pointer; font-weight: bold;
+	        }
+	.tab-btn.active { background: #007bff; color: #fff; }
+	.tab-content { display:none; }
+	.tab-content.active { display:block; }
+	.table-wrap { border: 1px solid #ccc; }
+	.table-header, .table-body { border-collapse: collapse; table-layout: fixed; width: 100%; }
+	.table-header th, .table-body td {
+	            border: 1px solid #ccc; padding: 4px; text-align: center;
+	        }
+	        input[type="text"] { width: 95%; border: none; outline: none; }

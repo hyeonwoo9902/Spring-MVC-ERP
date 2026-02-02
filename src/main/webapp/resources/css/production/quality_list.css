@@ -1,0 +1,112 @@
+@charset "UTF-8";
+body {
+      margin: 0;
+      font-family: "Segoe UI", sans-serif;
+      background-color: #f8f9fa;
+      color: #232323;
+    }
+
+    .main {
+      display: flex;
+      min-height: 100vh;
+    }
+
+    .sidebar {
+      width: 220px;
+      background-color: #232323;
+      color: #fff;
+      flex-shrink: 0;
+    }
+
+    .content {
+      flex-grow: 1;
+      padding: 20px;
+      box-sizing: border-box;
+    }
+
+    /* 제목바 */
+    .page-titlebar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #4a5568;
+      color: #fff;
+      padding: 12px 20px;
+      border-radius: 4px 4px 0 0;
+      margin-bottom: 15px;
+    }
+
+    .page-titlebar h2 {
+      margin: 0;
+      font-size: 20px;
+    }
+
+    /* 버튼을 글씨처럼 보이게 */
+    .page-titlebar button {
+      background: none;
+      border: none;
+      padding: 0;
+      margin: 0;
+      color: #fff;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+
+    .search-condition {
+      margin-bottom: 20px;
+      background: #fff;
+      padding: 16px;
+      border: 1px solid #ddd;
+      border-radius: 4px;
+    }
+
+    .search-condition .grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      align-items: center;
+    }
+
+    .search-condition label {
+      display: block;
+      font-weight: 500;
+      margin-bottom: 4px;
+    }
+
+    .search-condition input,
+    .search-condition select {
+      width: 100%;
+      padding: 6px 8px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      font-size: 14px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      background: #fff;
+    }
+
+    th, td {
+      border: 1px solid #ccc;
+      padding: 10px;
+      text-align: center;
+    }
+
+    th {
+      background: #f1f1f1;
+      font-weight: 600;
+    }
+
+    td[colspan] {
+      text-align: center;
+      font-style: italic;
+      color: #666;
+    }
+
+    tr {
+      cursor: pointer;
+    }

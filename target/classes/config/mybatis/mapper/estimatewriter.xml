@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="est2">
+
+   <select id="selectList" resultType="vo.EstimatewriterVO">
+		  SELECT
+		      ESTIMATE_ID AS estimate_id,
+		      TITLE,
+		      ESTIMATE,
+		      COMPANY_NAME,
+		      ESTW_MANGER,
+		      ESTW_TEL,
+		      ESTW_EMAIL,
+		      ESTW_DEPT,
+		      ESTW_POSITION,
+		      FILE_PATH,
+		      REG_DATE,
+		      STATUS
+		  FROM ESTIMATEWRITER
+		  ORDER BY REG_DATE DESC
+	</select>
+
+
+	<insert id="insert" parameterType="estimatewriter">
+	    INSERT INTO estimatewriter (
+	        estimate_id, title, estimate, company_name, estw_manger, estw_tel,
+	        estw_email, estw_dept, estw_position, file_path, reg_date
+	    ) VALUES (
+	        #{estimate_id, jdbcType=VARCHAR},
+	        #{title},
+	        #{estimate},
+	        #{company_name},
+	        #{estw_manger},
+	        #{estw_tel},
+	        #{estw_email},
+	        #{estw_dept},
+	        #{estw_position},
+	        #{file_path},
+	        SYSDATE
+	    )
+	</insert>
+	
+	 <select id="selectById" resultType="estimatewriter" parameterType="string">
+        SELECT
+            ESTIMATE_ID AS estimate_id,
+            TITLE,
+            ESTIMATE,
+            COMPANY_NAME,
+            ESTW_MANGER,
+            ESTW_TEL,
+            ESTW_EMAIL,
+            ESTW_DEPT,
+            ESTW_POSITION,
+            FILE_PATH,
+            REG_DATE,
+            ESTW_ANS
+        FROM ESTIMATEWRITER
+        WHERE ESTIMATE_ID = #{estimate_id}
+    </select>
+	
+	<update id="updateStatus" parameterType="map">
+	    update estimatewriter
+	    set status = #{status}
+	    where estimate_id = #{estimate_id}
+	</update>
+
+
+
+
+	
+	
+
+
+</mapper>

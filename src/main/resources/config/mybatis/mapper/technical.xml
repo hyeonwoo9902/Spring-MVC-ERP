@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+    PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+    "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="tec">
+
+   <select id="selectList" resultType="vo.TechnicalVO">
+    SELECT
+        technical_id,
+        technical_name,
+        technical_address,
+        technical_contact,
+        technical_email,
+        model_id,
+        product_code,
+        symptom_info,
+        reg_date
+    FROM technical_support
+</select>
+
+   
+</mapper>

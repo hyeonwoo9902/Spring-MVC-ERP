@@ -1,0 +1,70 @@
+body {
+    background: #f6f8fa;
+    font-family: 'Segoe UI', 'Malgun Gothic', Arial, sans-serif;
+    margin: 0;
+}
+
+h2 {
+    margin-top: 40px;
+    margin-bottom: 30px;
+    color: #385170;
+}
+
+form {
+    max-width: 470px;
+    margin: 0 auto;
+    padding: 36px 35px 24px 35px;
+    background: #fff;
+    border-radius: 9px;
+    box-shadow: 0 4px 18px rgba(56,81,112,0.07);
+    font-size: 15px;
+    text-align: left;
+}
+
+form label {
+    display: inline-block;
+    width: 110px;
+    color: #223;
+    font-weight: bold;
+    margin-bottom: 6px;
+}
+
+form input[type="text"], form input[type="email"], form select {
+    width: 260px;
+    padding: 7px 9px;
+    margin-bottom: 13px;
+    border: 1px solid #c5d0e0;
+    border-radius: 4px;
+    background: #f9fbfc;
+    font-size: 15px;
+    box-sizing: border-box;
+}
+
+form input[type="text"]:focus, form input[type="email"]:focus, form select:focus {
+    border-color: #385170;
+    outline: none;
+}
+
+form button[type="submit"] {
+    display: inline-block;
+    background: #385170;
+    color: #fff;
+    font-size: 15px;
+    border: none;
+    border-radius: 5px;
+    padding: 8px 25px;
+    margin-top: 15px;
+    cursor: pointer;
+    transition: background 0.15s;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+form button[type="submit"]:hover {
+    background: #1f3147;
+}
+
+@media (max-width:600px) {
+    form { max-width:98%; padding: 10px; }
+    form input, form select { width: 96%; }
+    h2 { font-size: 20px; }
+}

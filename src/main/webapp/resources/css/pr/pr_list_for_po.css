@@ -1,0 +1,99 @@
+@charset "UTF-8";
+/* 기본 설정 */
+body {
+  font-family: "Segoe UI", sans-serif;
+  background: #f8f9fa;
+  color: #232323;
+  margin: 0;
+  padding: 0;
+}
+
+#main {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* 사이드바 */
+.sidebar {
+  width: 220px;
+  background-color: #2f3542;
+  color: #fff;
+}
+
+/* 콘텐츠 */
+.content {
+  flex: 1;
+  padding: 20px;
+}
+
+/* 제목바 (추후 h2 등 추가 시 적용 가능) */
+.page-titlebar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #4a5568;  /* 고정 제목바 색상 */
+  color: #fff;
+  padding: 10px 20px;
+  border-radius: 4px 4px 0 0;
+  margin-bottom: 10px;
+}
+
+.page-titlebar h2 {
+  margin: 0;
+  font-size: 18px;
+}
+
+.btn-group button {
+  background: none;
+  color: #fff;
+  border: none;
+  font-size: 14px;
+  cursor: pointer;
+  padding: 4px 10px;
+}
+
+.btn-group button:hover {
+  text-decoration: underline;
+}
+
+/* 테이블 래퍼 */
+.table-wrapper {
+  background: #fff;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  overflow-x: auto;
+}
+
+/* 테이블 스타일 */
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  table-layout: fixed;
+}
+
+.table thead th {
+  background: #f1f1f1;
+  color: #232323;
+  font-weight: bold;
+  padding: 8px;
+  border: 1px solid #ccc;
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  white-space: nowrap;
+}
+
+.table tbody td {
+  padding: 6px;
+  border: 1px solid #ddd;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.table tbody tr:hover {
+  background-color: #e6f0ff;
+  cursor: pointer;
+}

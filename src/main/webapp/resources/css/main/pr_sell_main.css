@@ -1,0 +1,224 @@
+@charset "UTF-8";
+
+* {
+	margin: 0;
+	padding: 0;
+	box-sizing: border-box;
+}
+
+/* 메인 레이아웃 */
+.main {
+	display: flex;
+	height: 100vh;
+	width: 100%;
+	overflow: hidden;
+	position: relative;
+	z-index: 1;
+}
+
+.header {
+	margin-top: 40px;
+}
+
+body {
+	position: relative;
+	min-height: 100vh;
+	font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans KR', sans-serif;
+	color: #333;
+	background: url(/erp/resources/image/production_main.jpg) center center/cover no-repeat fixed !important;
+}
+
+/* 배경 오버레이 */
+body::before { 
+	content: "";
+	position: fixed;
+	top: 0;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	width: 100vw;
+	height: 100vh;
+	background: rgba(255, 255, 255, 0.4);
+	z-index: 0;
+	pointer-events: none;
+}
+
+/* 컨테이너 */
+.container, .cards-grid, .card {
+	position: relative;
+	z-index: 1;
+}
+
+.container {
+	max-width: 1600px;
+	margin: 0 auto;
+	display: flex;
+	flex-direction: column;
+	height: 100%;
+	padding: 48px 48px;
+}
+
+.title {
+	font-size: 56px;
+	font-weight: 300;
+	color: #1a1a1a;
+	margin-bottom: 56px;
+	letter-spacing: -0.5px;
+}
+
+/* 카드 그리드 */
+.cards-grid {
+	display: grid;
+	grid-template-columns: repeat(2, 1fr); /* 2열 고정 */
+	gap: 40px;
+	width: 100%;
+	flex: 1;
+	align-content: start;
+}
+
+/* 카드 스타일 */
+.card {
+	background: rgba(248, 249, 250, 0.7);
+	border: 1px solid #e9ecef;
+	border-radius: 28px;
+	padding: 70px 60px 70px 250px; /* 상70, 우60, 하70, 좌250 */
+	position: relative;
+	cursor: pointer;
+	transition: all 0.3s;
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	overflow: hidden;
+	width: 100%;
+	min-width: 0;
+	min-height: 220px;
+	font-size: 22px;
+}
+
+.card:hover {
+	background: rgba(248, 249, 250, 0.87);
+	border-color: #bbb;
+	transform: translateY(-2px);
+	box-shadow: 0 8px 25px rgba(0, 0, 0, 0.13);
+}
+
+.card-number {
+	position: absolute;
+	top: 40px;
+	right: 40px;
+	font-size: 28px;
+	font-weight: 700;
+	color: #999;
+	background: rgba(0, 0, 0, 0.07);
+	width: 52px;
+	height: 52px;
+	border-radius: 50%;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	transition: all 0.3s ease;
+	z-index: 1;
+}
+
+.card:hover .card-number {
+	background: rgba(0, 0, 0, 0.1);
+	color: #666;
+}
+
+.card-icon {
+	position: absolute;
+	top: 34px;
+	left: 54px;
+	width: 170px;
+	height: 170px;
+	opacity: 0.13;
+	pointer-events: none;
+	filter: grayscale(0.1);
+	z-index: 0;
+}
+
+.card-icon img {
+	width: 100%;
+	height: 100%;
+	object-fit: contain;
+}
+
+.card-title {
+	font-size: 54px;
+	font-weight: 700;
+	color: #1a1a1a;
+	margin-bottom: 28px;
+	transition: color 0.3s ease;
+	z-index: 1;
+}
+
+.card-description {
+	font-size: 26px;
+	line-height: 1.85;
+	color: #232323;
+	opacity: 0.92;
+	z-index: 1;
+}
+
+.arrow {
+	position: absolute;
+	bottom: 48px;
+	right: 50px;
+	opacity: 0.4;
+	font-size: 34px;
+	z-index: 1;
+}
+.arrow::after {
+	content: '→';
+	font-size: 34px;
+	color: #232323;
+}
+
+/* 반응형 */
+@media (max-width: 1024px) {
+	.container {
+		max-width: 98vw;
+		padding: 24px 8px;
+	}
+	.title {
+		font-size: 36px;
+		margin-bottom: 32px;
+	}
+	.cards-grid {
+		gap: 20px;
+	}
+	.card {
+		padding: 36px 20px 36px 100px;
+		min-height: 120px;
+		font-size: 16px;
+	}
+	.card-title {
+		font-size: 28px;
+		margin-bottom: 10px;
+	}
+	.card-description {
+		font-size: 15px;
+		line-height: 1.6;
+	}
+	.card-icon {
+		top: 18px;
+		left: 14px;
+		width: 50px;
+		height: 50px;
+	}
+	.card-number {
+		top: 18px;
+		right: 18px;
+		font-size: 16px;
+		width: 32px;
+		height: 32px;
+	}
+	.arrow {
+		bottom: 18px;
+		right: 24px;
+		font-size: 16px;
+	}
+	.arrow::after {
+		font-size: 16px;
+	}
+}

@@ -1,0 +1,90 @@
+@charset "UTF-8";
+
+html, body {
+  margin: 0;
+  padding: 0;
+  min-width: 1300px;
+  background-color: #EDEFF5;
+  font-family: "Segoe UI", sans-serif;
+  color: #232323;
+  box-sizing: border-box;
+}
+
+.content {
+  padding: 20px;
+}
+
+/* ✅ 상단 타이틀 스타일 (.title) */
+.title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #525a6e;  /* 단색 */
+  padding: 12px 20px;
+  border-radius: 4px;
+  margin-bottom: 20px;
+}
+
+.title h3 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: bold;
+  color: #fff;
+}
+
+/* ✅ 테이블 스타일 */
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+  font-size: 13px;
+  border: 1px solid #ccc;
+}
+
+.table th,
+.table td {
+  border: 1px solid #ccc;
+  padding: 6px;
+  text-align: center;
+}
+
+.table thead {
+  background: #f1f1f1;
+}
+
+.table tbody tr:hover {
+  background: #f9f9f9;
+  cursor: pointer;
+}
+
+/* ✅ 테이블 스크롤 영역을 쓰고 싶다면 아래처럼 감싸기 */
+.table-wrapper {
+  height: 500px;           /* 원하는 높이 */
+  overflow-y: auto;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  position: relative;
+}
+
+/* 스크롤바 숨기기 */
+.table-wrapper::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+}
+.table-wrapper {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* 테이블 헤더 고정 */
+.table-wrapper table thead th {
+  position: sticky;
+  top: 0;
+  background: #f1f1f1;
+  z-index: 2;
+}
+
+.title p{
+	cursor: pointer;
+	color: white;
+}

@@ -1,0 +1,35 @@
+.table-wrapper {
+  width: 100%;
+  overflow-x: auto; /* 좌우 스크롤 */
+}
+
+table {
+  border-collapse: collapse;
+  width: auto;            /* 자동 너비 */
+  min-width: max-content; /* 글자 길이만큼 너비 확보 */
+  margin: 30px auto;
+  font-size: 14px;
+  background-color: #fff;
+  box-shadow: 0 0 5px rgba(0, 0, 0, 0.1);
+}
+
+th, td {
+  border: 1px solid #ddd;
+  padding: 8px 12px;
+  text-align: center;
+  white-space: nowrap; /* 줄바꿈 방지 */
+}
+
+th {
+  background-color: #232323;
+  color: white;
+  font-weight: bold;
+}
+
+tr:nth-child(even) {
+  background-color: #f2f6fc;
+}
+
+tr:hover {
+  background-color: #e1efff;
+}

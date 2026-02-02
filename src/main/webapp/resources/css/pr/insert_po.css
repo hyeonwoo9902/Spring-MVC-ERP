@@ -1,0 +1,107 @@
+@charset "UTF-8";
+
+
+html, body {
+  margin: 0;
+  padding: 0;
+  min-width: 1300px;
+  background-color: #EDEFF5;
+  font-family: "Segoe UI", sans-serif;
+  color: #232323;
+  box-sizing: border-box;
+}
+
+.content {
+  padding: 20px;
+}
+
+/* 상단 타이틀바 */
+.title-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #525a6e;
+  padding: 12px 20px;
+  border-radius: 4px;
+  margin-bottom: 20px;
+}
+.title-bar h2 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: bold;
+  color: #fff;
+}
+.title-bar .button-group {
+  display: flex;
+  gap: 8px;
+}
+.title-bar .button-group .regi {
+  background: none;
+  border: none;
+  color: #fff;
+  font-size: 14px;
+  cursor: pointer;
+  padding: 6px 12px;
+}
+
+
+/* 입력 영역 */
+.input-box {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px 20px;
+  background: #fff;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 20px;
+  margin-bottom: 20px;
+}
+.input-item {
+  display: flex;
+  flex-direction: column;
+}
+.input-item label {
+  font-size: 13px;
+  font-weight: bold;
+  margin-bottom: 4px;
+}
+.input-item input,
+.input-item select {
+  padding: 6px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-size: 13px;
+}
+
+/* 테이블 */
+.table-wrapper {
+  height: 400px;
+  overflow-y: auto;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  background: #fff;
+}
+.table-wrapper table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+.table-wrapper th,
+.table-wrapper td {
+  border: 1px solid #ccc;
+  padding: 6px;
+  text-align: center;
+}
+.table-wrapper thead {
+  background: #f1f1f1;
+}
+.table-wrapper tbody tr:hover {
+  background: #f9f9f9;
+  cursor: pointer;
+}
+.table-wrapper table thead th {
+  position: sticky;
+  top: 0;
+  background: #f1f1f1;
+  z-index: 0;
+}

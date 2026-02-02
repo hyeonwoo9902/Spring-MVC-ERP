@@ -1,0 +1,160 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="r">
+  <!-- 리스트 -->
+  <select id="rma_list" resultType="vo.RmaVO" parameterType="Map">
+    SELECT
+      RMA_ID, USER_ID, ORDER_ID, CUSTOMER_NAME, CUSTOMER_PHONE,
+      CUSTOMER_EMAIL, RMA_TYPE, ISSUE, STATUS, TODAY, APPROVED_DATE,
+      IMAGE_PATH, REMARK
+    FROM RMA
+    <where>
+        <if test="keyword != null and keyword != ''">
+            (
+                CUSTOMER_NAME LIKE '%' || #{keyword} || '%'
+                OR PRODUCT_CODE LIKE '%' || #{keyword} || '%'
+                OR USER_ID LIKE '%' || #{keyword} || '%'
+                OR CUSTOMER_PHONE LIKE '%' || #{keyword} || '%'
+            )
+        </if>
+    </where>
+    ORDER BY TODAY DESC
+</select>
+
+
+  <!-- 단건 조회 -->
+  <select id="rma_one" parameterType="string" resultType="vo.RmaVO">
+    SELECT * FROM RMA WHERE RMA_ID = #{rma_id, jdbcType=VARCHAR}
+  </select>
+
+  <!-- 등록 -->
+  <insert id="rma_insert" parameterType="vo.RmaVO">
+    INSERT INTO RMA (
+      RMA_ID, USER_ID, ORDER_ID, CUSTOMER_NAME, CUSTOMER_PHONE,
+      CUSTOMER_EMAIL, RMA_TYPE, ISSUE, STATUS, TODAY, APPROVED_DATE,
+      IMAGE_PATH, REMARK
+    ) VALUES (
+      #{rma_id, jdbcType=VARCHAR},
+      #{user_id, jdbcType=VARCHAR},
+      #{order_id, jdbcType=VARCHAR},
+      #{customer_name, jdbcType=VARCHAR},
+      #{customer_phone, jdbcType=VARCHAR},
+      #{customer_email, jdbcType=VARCHAR},
+      #{rma_type, jdbcType=VARCHAR},
+      #{issue, jdbcType=VARCHAR},
+      #{status, jdbcType=VARCHAR},
+      SYSDATE,
+      NULL,
+      #{image_path, jdbcType=VARCHAR},
+      #{remark, jdbcType=VARCHAR}
+    )
+  </insert>
+
+  <!-- 수정 -->
+  <update id="rma_update" parameterType="vo.RmaVO">
+    UPDATE RMA
+    SET
+      USER_ID = #{user_id, jdbcType=VARCHAR},
+      ORDER_ID = #{order_id, jdbcType=VARCHAR},
+      CUSTOMER_NAME = #{customer_name, jdbcType=VARCHAR},
+      CUSTOMER_PHONE = #{customer_phone, jdbcType=VARCHAR},
+      CUSTOMER_EMAIL = #{customer_email, jdbcType=VARCHAR},
+      RMA_TYPE = #{rma_type, jdbcType=VARCHAR},
+      ISSUE = #{issue, jdbcType=VARCHAR},
+      STATUS = #{status, jdbcType=VARCHAR},
+      IMAGE_PATH = #{image_path, jdbcType=VARCHAR},
+      REMARK = #{remark, jdbcType=VARCHAR}
+    WHERE RMA_ID = #{rma_id, jdbcType=VARCHAR}
+  </update>
+
+  <!-- 삭제 -->
+  <delete id="rma_delete" parameterType="String">
+    DELETE FROM RMA WHERE RMA_ID = #{rma_id, jdbcType=VARCHAR}
+  </delete>
+
+  <!-- 부서별 담당자 -->
+  <select id="selectByDeptId" parameterType="int" resultType="vo.User_employeesVO">
+    SELECT *
+    FROM USER_EMPLOYEES
+    WHERE DEPARTMENT_ID = #{deptId}
+  </select>
+  
+	  <select id="getRmaProductList" resultType="map">
+	    select 
+	        m.model_id as product_code,
+	        m.model_name as product_name
+	    from models m
+	    order by m.model_id
+	</select>
+	  
+	  <select id="r.rma_with_order" resultType="vo.RmaVO">
+		SELECT
+			r.RMA_ID,
+			r.USER_ID,
+			p.ORDER_ID,           -- PRODUCTION_PLAN에서 조인된 ORDER_ID
+			r.CUSTOMER_NAME,
+			r.CUSTOMER_PHONE,
+			r.CUSTOMER_EMAIL,
+			r.RMA_TYPE,
+			r.ISSUE,
+			r.STATUS,
+			r.TODAY,
+			r.APPROVED_DATE,
+			r.IMAGE_PATH,
+			r.REMARK
+		FROM RMA r
+		LEFT JOIN PRODUCTION_PLAN p
+			ON r.USER_ID = p.USER_ID
+	</select>
+	
+	<!-- 매퍼 네임스페이스: rma_mapper.xml 등 -->
+	<select id="r.selectOrderListWithModelName" resultType="vo.ProductionPlanVO">
+	    SELECT 
+	        p.ORDER_ID,
+	        m.MODEL_NAME
+	    FROM 
+	        PRODUCTION_PLAN p
+	    LEFT JOIN MODELS m ON p.MODEL_ID = m.MODEL_ID
+	</select>
+	
+	<!-- 매퍼 네임스페이스가 r인 경우 -->
+	<select id="r.selectOrderListOnly" resultType="String">
+	    SELECT DISTINCT order_id
+	    FROM production_plan
+	    ORDER BY order_id
+	</select>
+	
+	  
+  
+</mapper>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

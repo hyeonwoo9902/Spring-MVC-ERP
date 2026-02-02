@@ -1,0 +1,149 @@
+@charset "UTF-8";
+
+    body {
+      font-family: "Segoe UI", sans-serif;
+      background-color: #f8f9fa;
+      color: #232323;
+      margin: 0;
+      padding: 0;
+    }
+
+    #main {
+      display: flex;
+      min-height: 100vh;
+    }
+
+    .sidebar {
+      width: 200px;
+      background-color: #2f3542;
+      color: #fff;
+    }
+
+    .content {
+      flex: 1;
+      padding: 20px;
+    }
+
+    /* 제목바 */
+    .page-titlebar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background-color: #4a5568;
+      padding: 12px 20px;
+      border-radius: 4px 4px 0 0;
+      margin-bottom: 10px;
+      color: #fff;
+    }
+
+    .page-titlebar h2 {
+      margin: 0;
+      font-size: 18px;
+      font-weight: bold;
+    }
+
+    .page-titlebar .btn-group {
+      display: flex;
+      gap: 10px;
+    }
+
+    .page-titlebar .button-blue {
+      background: #fff;
+      color: #232323;
+      border: none;
+      padding: 6px 12px;
+      font-weight: bold;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    .page-titlebar .button-blue:hover {
+      background-color: #e1e1e1;
+    }
+
+    .input-box {
+      display: grid;
+      grid-template-columns: 120px 1fr 120px 1fr 120px 1fr;
+      align-items: center;
+      gap: 10px;
+      background: #fff;
+      padding: 15px;
+      border: 1px solid #ddd;
+      margin-bottom: 10px;
+      border-radius: 4px;
+    }
+
+    .input-box input {
+      padding: 6px;
+      height: 32px;
+      border: 1px solid #ccc;
+      border-radius: 3px;
+      font-size: 14px;
+    }
+
+    .button-blue {
+      background: none;
+      border: none;
+      color: #232323;
+      font-weight: bold;
+      padding: 6px 10px;
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    .button-blue:hover {
+      text-decoration: underline;
+    }
+
+    .action-buttons {
+      margin: 10px 0;
+      display: flex;
+      gap: 10px;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid #ccc;
+      background: #fff;
+    }
+
+    .table-wrap table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+
+    .table-wrap thead {
+      background-color: #f1f1f1;
+    }
+
+    .table-wrap th,
+    .table-wrap td {
+      border: 1px solid #ccc;
+      padding: 6px;
+      text-align: center;
+    }
+
+    .table-wrap input[type="text"],
+    .table-wrap input[type="number"],
+    .table-wrap input[type="date"] {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 5px;
+      border: 1px solid #ddd;
+      font-size: 13px;
+      border-radius: 2px;
+    }
+
+    .table-wrap tbody tr:hover {
+      background-color: #eef6ff;
+    }
+
+    .delete-btn {
+      background: none;
+      border: none;
+      color: red;
+      font-weight: bold;
+      cursor: pointer;
+    }
+

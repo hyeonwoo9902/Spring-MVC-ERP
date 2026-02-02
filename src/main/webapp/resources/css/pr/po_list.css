@@ -1,0 +1,122 @@
+@charset "UTF-8";
+  body {
+      font-family: "Segoe UI", sans-serif;
+      background-color: #f8f9fa;
+      color: #232323;
+      margin: 0;
+      padding: 0;
+    }
+
+    #main {
+      display: flex;
+      min-height: 100vh;
+    }
+
+    .sidebar {
+      width: 200px;
+      background-color: #2f3542;
+      color: #fff;
+    }
+
+    .content {
+      flex: 1;
+      padding: 20px;
+    }
+
+    /* 타이틀바 */
+    .page-titlebar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #4a5568;
+      color: #fff;
+      padding: 12px 20px;
+      border-radius: 4px 4px 0 0;
+      margin-bottom: 10px;
+    }
+
+    .page-titlebar h2 {
+      margin: 0;
+      font-size: 18px;
+    }
+
+    .page-titlebar .btn-group {
+      display: flex;
+      gap: 10px;
+    }
+
+  .page-titlebar .btn-group button {
+	  background: none;
+	  border: none;
+	  color: #fff;
+	  font-weight: bold;
+	  padding: 6px 10px;
+	  cursor: pointer;
+	  display: flex;
+	  align-items: center;
+	  gap: 6px;
+	}
+ 
+
+    /* 검색 영역 */
+    .search-box {
+      background-color: #fff;
+      border: 1px solid #ddd;
+      padding: 15px 20px;
+      margin-bottom: 15px;
+      border-radius: 4px;
+    }
+
+    .search-form {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(140px, 1fr));
+      gap: 10px 15px;
+      align-items: center;
+    }
+
+    .search-form label {
+      font-weight: bold;
+      font-size: 13px;
+    }
+
+    .search-form input[type="text"],
+    .search-form input[type="date"],
+    .search-form select {
+      padding: 6px;
+      font-size: 13px;
+      border: 1px solid #ccc;
+      border-radius: 3px;
+    }
+
+    /* 테이블 */
+    .table-wrap {
+      overflow-x: auto;
+      background: #fff;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+    }
+
+    .table-wrap table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+
+    .table-wrap thead {
+      background-color: #f1f1f1;
+    }
+
+    .table-wrap th,
+    .table-wrap td {
+      border: 1px solid #ccc;
+      padding: 6px;
+      text-align: center;
+    }
+
+    .table-wrap tbody tr:hover {
+      background-color: #e9f5ff;
+    }
+
+    .table-wrap input[type="checkbox"] {
+      transform: scale(1.1);
+    }

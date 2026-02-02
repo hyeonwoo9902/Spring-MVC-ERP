@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="t">
+
+	<select id="todo_list" resultType="vo.TodoVO">
+		select * from todo_schedule
+	</select>
+
+	<select id="selectByMonth" resultType="vo.TodoVO">
+		select * from todo_schedule
+		where todo_year = #{year}
+		and todo_month = #{month}
+		order by todo_day
+	</select>
+	
+	<select id="selectByDate" resultType="vo.TodoVO">
+		select * from todo_schedule
+		where todo_year = #{year}
+		and todo_month = #{month}
+		and todo_day =#{day}
+		order by todo_day
+	</select>
+	
+	 <insert id="insert" parameterType="vo.TodoVO">
+        INSERT INTO todo_schedule (
+            todo_id,
+           	todo_year,
+            todo_month,
+            todo_day,
+            content,
+            user_id,
+            status
+        )
+       VALUES (
+		    SEQ_TODO_ID.NEXTVAL,
+		    #{todo_year, jdbcType=VARCHAR},
+		    #{todo_month, jdbcType=VARCHAR},
+		    #{todo_day, jdbcType=VARCHAR},
+		    #{content, jdbcType=VARCHAR},
+		    #{user_id, jdbcType=VARCHAR},
+		    #{status, jdbcType=VARCHAR}
+		)
+
+    </insert>
+    
+    <update id="updateTodo" parameterType="vo.TodoVO">
+    	update todo_schedule
+    	set
+    	content = #{content},
+    	status = #{status}
+    	where todo_id = #{todo_id}
+    </update>
+    
+    <select id="selectOne" parameterType="String" resultType="vo.TodoVO">
+		SELECT * FROM todo_schedule WHERE todo_id = #{todo_id}
+	</select>
+	
+	<delete id="delete" parameterType="String">
+		DELETE FROM todo_schedule WHERE todo_id = #{todo_id}
+	</delete>
+    
+</mapper>
+

@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="po">
+   <select id="select_po_list" resultType="vo.PurchaseOrderViewVO">
+      select * from vw_po
+   </select>
+
+   <select id="select_pr_list"
+      resultType="vo.PurchaseRequestViewVO">
+      select * from vw_pr where pr_status = '대기중'
+   </select>
+
+   <select id="select_pr_detail" parameterType="int"
+      resultType="vo.PurchaseRequestDetailVO">
+      select * from pr_detail where pr_idx = #{pr_idx}
+   </select>
+
+   <!-- PO INSERT: BEFORE selectKey(NEXTVAL)로 PK를 VO에 바인딩 -->
+   <insert id="insert_po" parameterType="vo.PurchaseOrderVO">
+      <selectKey keyProperty="po_idx" resultType="int"
+         order="BEFORE">
+         SELECT seq_po_idx.NEXTVAL FROM dual
+      </selectKey>
+      INSERT INTO po (
+      po_idx, pr_idx, user_id, department_id, po_date, po_status
+      ) VALUES (
+      #{po_idx}, #{pr_idx}, #{user_id}, #{department_id},
+      NVL(#{po_date}, SYSDATE), '진행중'
+      )
+   </insert>
+
+   <!-- PO_DETAIL INSERT: VO 사용 + DETAIL PK도 시퀀스 -->
+   <insert id="insert_po_detail"
+      parameterType="vo.PurchaseOrderDetailVO">
+      <selectKey keyProperty="po_detail_idx" resultType="int"
+         order="BEFORE">
+         SELECT seq_po_detail_idx.NEXTVAL FROM dual
+      </selectKey>
+      INSERT INTO po_detail (
+      po_detail_idx, po_idx, pr_detail_idx, model_id, model_name,
+      business_id, unit, amount, exchange_rate, cost, total_price, remark
+      ) VALUES (
+      #{po_detail_idx}, #{po_idx}, #{pr_detail_idx}, #{model_id}, #{model_name},
+      #{business_id}, #{unit}, #{amount}, #{exchange_rate}, #{cost},
+      #{total_price}, #{remark}
+      )
+   </insert>
+
+   <!-- PR 상태 업데이트 (단일 int 파라미터 그대로 사용) -->
+   <update id="update_pr_status" parameterType="int">
+      UPDATE pr
+      SET pr_status = '진행중'
+      WHERE pr_idx = #{pr_idx}
+   </update>
+
+   <update id="update_po_status" parameterType="int">
+      update po set
+      po_status = '완료' where po_idx = #{po_idx}
+   </update>
+
+   <update id="com_pr_status" parameterType="int">
+      update pr set pr_status
+      = '처리됨' where pr_idx = #{pr_idx}
+   </update>
+
+   <select id="select_pr_idx" parameterType="int" resultType="int">
+      select pr_idx from po where po_idx = #{po_idx}
+   </select>
+
+   <delete id="deletePOById" parameterType="int">
+      DELETE FROM po WHERE
+      po_idx = #{po_idx}
+   </delete>
+
+   <!-- 1. PO 상세 가져오기 -->
+   <select id="selectPODetailList" parameterType="int"
+      resultType="vo.PurchaseOrderDetailVO">
+      SELECT * FROM po_detail WHERE po_idx = #{po_idx}
+   </select>
+
+   <!-- 2. 모델 인벤토리 실입고 -->
+   <update id="updateModelInventory">
+      UPDATE inventory
+      SET amount = amount + #{amount}
+      WHERE
+      model_id = #{model_id}
+   </update>
+
+   <!-- 3. 악세사리 인벤토리 실입고 -->
+   <update id="updateAccessoryInventory">
+      UPDATE accessories_inventory
+      SET acc_amount =
+      acc_amount + #{amount}
+      WHERE accessories_id = #{accessories_id}
+   </update>
+</mapper>
+

@@ -1,0 +1,347 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="pr">
+	<select id="pr_list_all" resultType="vo.PurchaseRequestViewVO">
+		select * from vw_pr order by
+		request_date
+	</select>
+
+	<select id="cost_view" resultType="cost">
+		select *
+		from vw_cost
+		where
+		upper(model_id) like 'MOD%'
+		order by model_id
+	</select>
+	<select id="searchPrCostByType" parameterType="map"
+		resultType="cost">
+		SELECT *
+		FROM vw_cost
+		WHERE
+		(
+		#{search_text} IS NULL OR
+		(model_id LIKE '%' || #{search_text} || '%' OR model_name LIKE '%' ||
+		#{search_text} || '%')
+		)
+		<if test="type != null and type != ''">
+			AND (
+			<choose>
+				<when test="type == 'MODEL'">
+					upper(model_id) LIKE 'MOD%'
+				</when>
+				<when test="type == 'ACC'">
+					upper(model_id) LIKE 'ACC%'
+				</when>
+			</choose>
+			)
+		</if>
+		ORDER BY model_id
+	</select>
+	<select id="acc_cost_view" resultType="cost">
+		select * from vw_cost
+		where upper(model_id) like 'ACC%'
+		order by model_id
+	</select>
+
+	<select id="select_model_info" resultType="vo.ModelInfoViewVO">
+		select * from
+		vw_model_info
+	</select>
+
+	<select id="select_acc_info" resultType="vo.AccInfoViewVO">
+		select * from
+		vw_acc_info
+	</select>
+
+	<select id="search_model" parameterType="map"
+		resultType="vo.ModelInfoViewVO">
+		select *
+		from vw_model_info m
+		where not exists (select 1 from unitcost u
+		where u.model_id = m.model_id)
+		<if test="search_text != null and search_text != ''">
+			and
+			<choose>
+				<when test="sel_type == 'model_id'">
+					upper(m.model_id) like '%' || upper(#{search_text})
+					|| '%'
+				</when>
+				<when test="sel_type == 'model_name'">
+					upper(m.model_name) like '%' ||
+					upper(#{search_text}) || '%'
+				</when>
+			</choose>
+		</if>
+	</select>
+
+	<select id="search_acc" parameterType="map"
+		resultType="vo.AccInfoViewVO">
+		select *
+		from vw_acc_info a
+		where not exists (select 1 from unitcost u
+		where u.model_id =
+		a.accessories_id)
+		<if test="search_text != null and search_text != ''">
+			and
+			<choose>
+				<when test="sel_type == 'accessories_id'">
+					upper(a.accessories_id) like '%' ||
+					upper(#{search_text}) || '%'
+				</when>
+				<when test="sel_type == 'accessories_name'">
+					upper(a.accessories_name) like '%' ||
+					upper(#{search_text}) || '%'
+				</when>
+			</choose>
+		</if>
+	</select>
+
+
+	<select id="select_cost_idx" resultType="int">
+		select
+		seq_cost_idx.nextval from dual
+	</select>
+
+	<update id="pr_cost_insert" parameterType="java.util.List">
+		INSERT ALL
+		<foreach collection="list" item="item">
+			INTO unitcost VALUES (
+			#{item.cost_idx},
+			#{item.model_id},
+			#{item.business_id},
+			#{item.unit},
+			#{item.procurement},
+			#{item.cost},
+			#{item.currency},
+			sysdate,
+			#{item.user_id}
+			)
+		</foreach>
+		SELECT * FROM dual
+	</update>
+
+	<update id="pr_cost_update" parameterType="java.util.List">
+		<foreach collection="list" item="item" open="BEGIN"
+			separator=";" close="; END;">
+			update unitcost set
+			model_id = #{item.model_id},
+			business_id = #{item.business_id},
+			unit = #{item.unit},
+			procurement =
+			#{item.procurement},
+			cost = #{item.cost},
+			currency = #{item.currency},
+			validfrom = sysdate,
+			user_id = #{item.user_id}
+			where cost_idx =
+			#{item.cost_idx}
+		</foreach>
+	</update>
+
+	<update id="pr_cost_update_one" parameterType="vo.UnitCostVO">
+		update unitcost
+		set model_id = #{model_id},
+		business_id = #{business_id},
+		unit =
+		#{unit},
+		procurement = #{procurement},
+		cost = #{cost},
+		currency =
+		#{currency},
+		validfrom = sysdate,
+		user_id = #{user_id}
+		where cost_idx =
+		#{cost_idx}
+	</update>
+
+	<insert id="pr_cost_insert_one" parameterType="vo.UnitCostVO">
+		insert into
+		unitcost
+		values (
+		#{cost_idx},
+		#{model_id},
+		#{business_id},
+		#{unit},
+		#{procurement},
+		#{cost},
+		#{currency},
+		sysdate,
+		#{user_id}
+		)
+	</insert>
+
+	<delete id="pr_cost_delete" parameterType="java.util.List">
+		delete from unitcost
+		<where>
+			cost_idx in
+			<foreach collection="list" item="idx" open="(" separator=","
+				close=")">
+				#{idx}
+			</foreach>
+		</where>
+	</delete>
+
+	<select id="search_pr_cost" parameterType="map"
+		resultType="vo.PurchaseCostViewVO">
+		select *
+		from vw_cost
+		<where>
+			<choose>
+				<when test="status == 'model'">
+					and model_id like 'mod_%'
+				</when>
+				<when test="status == 'acc'">
+					and model_id like 'acc_%'
+				</when>
+			</choose>
+			<if test="from_date != null and from_date != ''">
+				and validfrom <![CDATA[ >= ]]>
+				#{from_date}
+			</if>
+			<if test="to_date != null and to_date != ''">
+				and validfrom <![CDATA[ <= ]]>
+				#{to_date}
+			</if>
+			<if test="business_id != null and business_id != ''">
+				and business_id = #{business_id}
+			</if>
+			<if test="procurement != null and procurement != ''">
+				and procurement = #{procurement}
+			</if>
+			<if test="user_name != null and user_name != ''">
+				and user_name like '%' || #{user_name} || '%'
+			</if>
+			<if test="model_name != null and model_name != ''">
+				and model_name like '%' || #{model_name} || '%'
+			</if>
+			<if test="model_id != null and model_id != ''">
+				and model_id like '%' || #{model_id} || '%'
+			</if>
+			<if test="unit != null and unit != ''">
+				and unit = #{unit}
+			</if>
+		</where>
+	</select>
+
+	<insert id="insert_pr" parameterType="vo.PurchaseRequestVO">
+		insert into pr values(
+		seq_pr_idx.nextval,
+		#{user_id},
+		#{department_id},
+		#{pickman},
+		sysdate,
+		'대기중'
+		)
+		<selectKey keyProperty="pr_idx" resultType="int"
+			order="AFTER">
+			select seq_pr_idx.currval from dual
+		</selectKey>
+	</insert>
+
+	<insert id="insert_pr_detail" parameterType="java.util.Map">
+		insert into
+		pr_detail values(
+		seq_pr_detail.nextval,
+		#{pr_idx},
+		#{prDetailVO.model_id},
+		#{prDetailVO.model_name},
+		#{prDetailVO.unit},
+		#{prDetailVO.procurement},
+		#{prDetailVO.business_id},
+		to_date(#{prDetailVO.deli_date}, 'yyyy-mm-dd'),
+		#{prDetailVO.amount},
+		#{prDetailVO.currency},
+		#{prDetailVO.exchange_rate},
+		#{prDetailVO.cost},
+		#{prDetailVO.remark}
+		)
+	</insert>
+
+	<select id="pr_detail_select" parameterType="int"
+		resultType="vo.PurchaseRequestDetailVO">
+		select * from pr_detail where pr_idx = #{pr_idx}
+	</select>
+
+	<select id="select_dept_num" parameterType="int"
+		resultType="int">
+		select department_id from pr where pr_idx = #{pr_idx}
+	</select>
+
+	<select id="select_dept_name" parameterType="int"
+		resultType="String">
+		select department_name from erp_dept where department_id =
+		#{dept_num}
+	</select>
+
+	<select id="select_user_name" parameterType="int"
+		resultType="String">
+		select user_name from user_employees where user_id =
+		(select user_id from pr
+		where pr_idx = #{pr_idx})
+	</select>
+
+	<select id="select_by_cost_idx" parameterType="int"
+		resultType="vo.UnitCostVO">
+		SELECT * FROM unitcost WHERE cost_idx = #{cost_idx}
+	</select>
+
+	<select id="search_pr_list" parameterType="java.util.Map"
+		resultType="vo.PurchaseRequestViewVO">
+		select pr_idx,
+		request_date,
+		department_name,
+		user_id,
+		model_name,
+		model_id,
+		amount,
+		price,
+		total_price,
+		total_amount,
+		business_id,
+		procurement,
+		currency,
+		pr_status
+		from vw_pr
+		<where>
+			<if test="start_date != null and start_date != ''">
+				and request_date &gt;= #{start_date}
+			</if>
+			<if test="end_date != null and end_date != ''">
+				and request_date &lt;= #{end_date}
+			</if>
+			<if test="user_name != null and user_name != ''">
+				and user_id like '%' || #{user_name} || '%'
+			</if>
+			<if test="model_name != null and model_name != ''">
+				and model_name like '%' || #{model_name} || '%'
+			</if>
+			<if test="model_id != null and model_id != ''">
+				and model_id like '%' || #{model_id} || '%'
+			</if>
+			<if test="business_id != null and business_id != ''">
+				and business_id like '%' || #{business_id} || '%'
+			</if>
+			<if test="procurement != null and procurement != ''">
+				and procurement = #{procurement}
+			</if>
+			<if test="currency != null and currency != ''">
+				and currency = #{currency}
+			</if>
+		</where>
+		order by request_date desc
+	</select>
+</mapper>
+
+
+
+
+
+
+
+
+
+
+
+

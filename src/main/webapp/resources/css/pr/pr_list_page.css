@@ -1,0 +1,98 @@
+@charset "UTF-8";
+
+ body {
+      font-family: "Segoe UI", sans-serif;
+      background: #f8f9fa;
+      color: #232323;
+      margin: 0;
+      padding: 0;
+    }
+    .main {
+      display: flex;
+    }
+    .content {
+      flex: 1;
+      padding: 20px;
+    }
+    .page-titlebar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #4a5568;
+      color: #fff;
+      padding: 12px 20px;
+      border-radius: 4px 4px 0 0;
+    }
+    .page-titlebar h2 {
+      margin: 0;
+      font-size: 20px;
+    }
+    .page-titlebar .btn-group {
+      display: flex;
+      gap: 8px;
+    }
+    .page-titlebar .btn-group button {
+      background: #fff;
+      color: #232323;
+      border: none;
+      padding: 6px 12px;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    .filter-box {
+      background: #fff;
+      border: 1px solid #ddd;
+      padding: 20px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px 16px;
+      margin-top: 10px;
+      margin-bottom: 10px;
+      border-radius: 4px;
+    }
+    .filter-box label {
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 4px;
+      display: block;
+    }
+    .filter-box input,
+    .filter-box select {
+      width: 100%;
+      padding: 6px 8px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      font-size: 14px;
+    }
+    .table-wrap {
+      background: #fff;
+      border: 1px solid #ddd;
+      border-radius: 4px;
+      padding: 10px;
+    }
+    .table-wrap table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    .table-wrap th,
+    .table-wrap td {
+      border: 1px solid #ddd;
+      padding: 8px 10px;
+      font-size: 14px;
+      text-align: center;
+    }
+    .table-wrap th {
+      background: #f1f1f1;
+    }
+    
+    .page-titlebar .btn-group button {
+	  background: none;            /* 배경 제거 */
+	  color: #fff;                 /* 텍스트 색상 (제목바 위니까 흰색) */
+	  border: none;                /* 테두리 제거 */
+	  padding: 0 8px;              /* 좌우 여백만 */
+	  font-size: 14px;
+	  font-weight: 500;
+	  cursor: pointer;
+	  text-decoration: none;       /* 밑줄 제거 */
+	  transition: 0.2s ease;
+	}

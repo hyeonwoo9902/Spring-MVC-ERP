@@ -1,0 +1,208 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans:beans xmlns="http://www.springframework.org/schema/mvc"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xmlns:beans="http://www.springframework.org/schema/beans"
+    xmlns:context="http://www.springframework.org/schema/context"
+    xsi:schemaLocation="
+        http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd
+        http://www.springframework.org/schema/context http://www.springframework.org/schema/context/spring-context.xsd
+        http://www.springframework.org/schema/mvc http://www.springframework.org/schema/mvc/spring-mvc.xsd">
+
+    <!-- Enables the Spring MVC @Controller programming model -->
+    <annotation-driven />
+
+    <!-- Serves static resources -->
+    <resources mapping="/resources/**" location="/resources/" />
+
+    <!-- =========================== -->
+    <!-- ViewResolver: JSP 설정 추가 -->
+    <!-- =========================== -->
+    <!-- <beans:bean class="org.springframework.web.servlet.view.InternalResourceViewResolver">
+        <beans:property name="prefix" value="/WEB-INF/views/" />
+    </beans:bean> -->
+
+    <!-- 필요한 경우: 자동 컴포넌트 스캔
+    <context:component-scan base-package="com.kh.erp"/>
+    -->
+
+    <!-- ============================= -->
+    <!-- Controller Beans -->
+    <!-- ============================= -->
+
+    <beans:bean class="com.kh.erp.UserEmployeesController">
+        <!-- useremployees_daoBean, jogic_daoBean, emc_list_daoBean을 주입 -->
+        <beans:constructor-arg ref="useremployees_daoBean"/>
+        <beans:constructor-arg ref="jogic_daoBean"/>
+        <beans:constructor-arg ref="emc_list_daoBean"/>
+    </beans:bean>
+
+    <beans:bean class="com.kh.erp.Emc_listController">
+        <beans:constructor-arg ref="emc_list_daoBean"/>
+    </beans:bean>
+
+    <!-- ✅ VacationController와 VacationDAO 정상 연결 -->
+    <beans:bean id="vacation_daoBean" class="dao.VacationDAO">
+        <beans:constructor-arg ref="sqlSessionBean"/>
+    </beans:bean>
+
+    <beans:bean class="com.kh.erp.VacationController">
+        <beans:constructor-arg ref="vacation_daoBean"/>
+        <beans:constructor-arg ref="useremployees_daoBean"/>
+    </beans:bean>
+
+    <beans:bean class="com.kh.erp.RmaController">
+        <beans:constructor-arg ref="rma_daoBean"/>
+        <beans:constructor-arg ref="useremployees_daoBean"/>
+     
+    </beans:bean>    
+
+    <beans:bean class="com.kh.erp.RdController">
+        <beans:constructor-arg ref="rd_daoBean"/>
+        <beans:constructor-arg ref="useremployees_daoBean"/>
+        <beans:constructor-arg ref="sqlSessionBean"/>
+    </beans:bean>
+
+    <beans:bean class="com.kh.erp.PurchaseOrderController">
+        <beans:constructor-arg ref="po_daoBean"/>
+    </beans:bean>
+    
+    <beans:bean class="com.kh.erp.PurchaseRequestController">
+        <beans:constructor-arg ref="pr_daoBean"/>
+	
+    </beans:bean>
+    
+    <beans:bean class="com.kh.erp.UnitCostController">
+        <beans:constructor-arg ref="unit_daoBean" />
+        <beans:constructor-arg ref="btob_daoBean"/>
+    </beans:bean>
+
+    <beans:bean class="com.kh.erp.TodoController">
+        <beans:constructor-arg ref="TodoDAO"/>
+    </beans:bean>
+
+    <beans:bean id="TodoDAO" class="dao.TodoDAO">
+        <beans:constructor-arg ref="sqlSessionBean" />
+    </beans:bean>
+
+    <beans:bean class="com.kh.erp.SalesController">
+        <beans:constructor-arg ref="sales_daoBean"/>
+    </beans:bean>     
+    
+    <beans:bean class="com.kh.erp.BtobController">
+        <beans:constructor-arg ref="btob_daoBean"/>
+    </beans:bean> 
+   
+	<beans:bean class="com.kh.erp.HomeController">
+		
+	</beans:bean>
+	
+	<beans:bean class="com.kh.erp.LikeofproductController">
+	
+	</beans:bean>
+	
+	<beans:bean class="com.kh.erp.EstimatewriterController">
+		<beans:constructor-arg ref="estimatewriter_daoBean"/>
+	</beans:bean>
+	
+	<beans:bean class="com.kh.erp.TechnicalController">
+		<beans:constructor-arg ref="technical_daoBean"/>
+	</beans:bean>
+	
+	<beans:bean class="com.kh.erp.VisitsupportController">
+		<beans:constructor-arg ref="visitsupport_daoBean"/>
+		 <beans:constructor-arg ref="sqlSessionBean"/>
+	</beans:bean>
+	
+	<beans:bean class="com.kh.erp.FaqController">
+	
+	</beans:bean>
+	
+	<!-- 로그인 메인 화면 -->
+	<beans:bean class="com.kh.erp.Erp_mainController">
+	
+	</beans:bean>
+	
+	<beans:bean class="com.kh.erp.SaleorderController">
+		<beans:constructor-arg ref="saleorder_daoBean"/>
+		<beans:constructor-arg ref="useremployees_daoBean"/>
+		<beans:constructor-arg ref="btob_daoBean"/>	
+	</beans:bean>
+	
+	<beans:bean class="com.kh.erp.SaleorderdetController">
+		<beans:constructor-arg ref="saleorderdet_daoBean"/>
+	</beans:bean>
+	
+	<beans:bean class="com.kh.erp.NewItemController">
+		<beans:constructor-arg ref="model_and_acc_daoBean"/>
+	</beans:bean>
+	
+	<beans:bean class="com.kh.erp.DeliveryController">
+		<beans:constructor-arg ref="delivery_daoBean"/>
+		<beans:constructor-arg ref="saleorder_daoBean"/>
+	</beans:bean>
+	
+	<!-- 생산 -->
+	<beans:bean class="com.kh.erp.ProductionController">
+		<beans:constructor-arg ref="production_daoBean"/>
+	</beans:bean>
+	
+	<beans:bean class="com.kh.erp.QaController">
+		<beans:constructor-arg ref="qa_daoBean"/>
+		<beans:constructor-arg ref="useremployees_daoBean"/>
+	</beans:bean>
+	
+	<!-- 자재 -->
+	<beans:bean class="com.kh.erp.MaterialController">
+		<beans:constructor-arg ref="material_daoBean"/>
+	</beans:bean>
+	
+</beans:beans>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

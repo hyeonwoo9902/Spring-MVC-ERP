@@ -1,0 +1,72 @@
+@charset "UTF-8";
+
+  body {
+            font-family: "Segoe UI", sans-serif;
+            background-color: #f8f9fa;
+            color: #232323;
+            margin: 0;
+            padding: 0;
+        }
+
+        .main {
+            display: flex;
+        }
+
+        .content {
+            flex: 1;
+            padding: 20px;
+        }
+
+        .page-titlebar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #4a5568;
+            color: #fff;
+            padding: 12px 20px;
+            border-radius: 4px 4px 0 0;
+            margin-bottom: 15px;
+        }
+
+        .page-titlebar h2 {
+            margin: 0;
+            font-size: 20px;
+        }
+
+        .page-titlebar .right-link a {
+            color: #fff;
+            font-size: 14px;
+            padding: 0;
+            border: none;
+            background: none;
+        }
+
+        .page-titlebar .right-link a:hover {
+            text-decoration: none;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+        }
+
+        th, td {
+            border: 1px solid #ccc;
+            padding: 8px;
+            text-align: center;
+        }
+
+        th {
+            background: #f1f1f1;
+        }
+
+        .plan-btn {
+            background: #28a745;
+            color: #fff;
+            border: none;
+            padding: 4px 10px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 12px;
+        }

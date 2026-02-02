@@ -1,0 +1,144 @@
+  body {
+      font-family: "Segoe UI", sans-serif;
+      background: #f8f9fa;
+      color: #232323;
+      margin: 0;
+      padding: 0;
+    }
+    .main {
+      display: flex;
+      min-height: 100vh;
+    }
+    .sidebar {
+      width: 220px;
+      background: #e9ecef;
+      border-right: 1px solid #ddd;
+    }
+    .content {
+      flex: 1;
+      padding: 20px;
+    }
+
+    /* ===== 제목바 ===== */
+    .page-titlebar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #4a5568;
+      color: #fff;
+      padding: 12px 20px;
+      border-radius: 4px 4px 0 0;
+      margin-bottom: 12px;
+    }
+    .page-titlebar h2 {
+      margin: 0;
+      font-size: 20px;
+    }
+    .page-titlebar .btn-group {
+      display: flex;
+      gap: 10px;
+    }
+    .page-titlebar .btn-register {
+      background: none;
+      border: none;
+      color: #fff;
+      font-size: 18px;
+      cursor: pointer;
+    }
+    .page-titlebar .btn-register:hover {
+      text-decoration: none;
+    }
+
+    /* ===== 테이블 ===== */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #fff;
+      border: 1px solid #ddd;
+      font-size: 13px;
+    }
+    thead th {
+      background: #f1f1f1;
+      font-weight: bold;
+      padding: 8px;
+      border: 1px solid #ccc;
+      text-align: center;
+    }
+    tbody td {
+      padding: 6px 8px;
+      border: 1px solid #ccc;
+      text-align: center;
+    }
+    tbody tr:hover {
+      background: #f9f9f9;
+    }
+
+    /* ===== 수정/삭제 버튼 ===== */
+    .btn-group {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+    }
+    .btn-edit,
+    .btn-delete {
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-size: 13px;
+      color: #232323;
+    }
+    .btn-edit:hover {
+      text-decoration: none;
+    }
+    .btn-delete {
+      color: #232323;
+    }
+
+
+    /* ===== 모달 ===== */
+    #contentModal {
+      display: none;
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0, 0, 0, 0.6);
+      justify-content: center;
+      align-items: center;
+      z-index: 999;
+    }
+    #contentModal .modal-box {
+      background: #fff;
+      border-radius: 6px;
+      padding: 20px;
+      width: 500px;
+      max-width: 90%;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+      position: relative;
+    }
+    #contentModal .modal-box h3 {
+      margin-top: 0;
+      margin-bottom: 12px;
+    }
+    .close-btn {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      border: none;
+      background: none;
+      font-size: 18px;
+      cursor: pointer;
+    }
+    .modal-footer {
+      margin-top: 20px;
+      text-align: right;
+    }
+    .modal-footer button {
+      background: none;
+      border: none;
+      font-size: 14px;
+      cursor: pointer;
+      color: #007bff;
+    }
+    .modal-footer button:hover {
+      text-decoration: none;
+    }

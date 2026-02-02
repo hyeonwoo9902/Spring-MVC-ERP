@@ -1,0 +1,41 @@
+@charset "UTF-8";
+
+.page-titlebar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #4a5568;
+  color: #fff;
+  padding: 12px 20px;
+  border-radius: 4px 4px 0 0;
+  margin-bottom: 20px;
+}
+.input-group {
+	border: 1px solid #ddd;
+	padding: 15px;
+	margin-bottom: 15px;
+	border-radius: 6px;
+	position: relative;
+}
+.remove-btn {
+	position: absolute;
+	right: 10px;
+	top: 10px;
+	background-color: #dc3545;
+	color: white;
+	border: none;
+	padding: 4px 8px;
+	border-radius: 4px;
+	cursor: pointer;
+}
+
+.add-btn,
+.btn-blue {
+  background: none;
+  border: none;
+  padding: 6px 10px;
+  font-size: 14px;
+  color: #fff;
+  cursor: pointer;
+  font-weight: 500;
+}

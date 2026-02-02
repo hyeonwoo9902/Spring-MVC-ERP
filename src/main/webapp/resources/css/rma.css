@@ -1,0 +1,169 @@
+body {
+    font-family: 'Segoe UI', 'Malgun Gothic', 'Apple SD Gothic Neo', Arial, sans-serif;
+    background: #f8fafc;
+    margin: 0;
+    padding: 0;
+}
+
+.table {
+    margin: 30px auto;
+    border-collapse: collapse;
+    min-width: 1100px;
+    background: #fff;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.07);
+    border-radius: 8px 8px 0 0;
+    overflow: hidden;
+}
+
+.table th, .table td {
+    border: 1px solid #e5e5e5;
+    padding: 12px 17px;
+    text-align: center;
+    font-size: 15px;
+}
+
+.table th {
+    background: #385170;
+    color: #fff;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.table tr:nth-child(even) {
+    background: #f6f9fb;
+}
+
+.table tr:hover {
+    background: #e0e9f3;
+    transition: background 0.2s;
+}
+
+.table td {
+    color: #222;
+    word-break: break-all;
+}
+
+/* 상태 칼럼 강조 */
+.table td.status-접수 { color: #2966d3; font-weight: bold;}
+.table td.status-처리중 { color: #e67e22; font-weight: bold;}
+.table td.status-대기 { color: #a77fdc; font-weight: bold;}
+.table td.status-완료 { color: #25b267; font-weight: bold;}
+.table td.status-환불 { color: #e84393; font-weight: bold;}
+.table td.status-교환 { color: #fa8231; font-weight: bold;}
+.table td.status-수리 { color: #218c5a; font-weight: bold;}
+
+/* 버튼 */
+.btn {
+    display: inline-block;
+    background: #385170;
+    color: #fff !important;
+    border: none;
+    padding: 7px 18px;
+    font-size: 14px;
+    border-radius: 5px;
+    margin: 0 4px;
+    cursor: pointer;
+    transition: background 0.18s;
+    text-decoration: none;
+}
+.btn:hover, .btn:focus {
+    background: #1f3147;
+    color: #fff;
+}
+
+/* 폼 */
+.form-row {
+    display: flex;
+    align-items: center;
+    margin-bottom: 15px;
+}
+.form-label {
+    width: 110px;
+    font-weight: bold;
+    color: #223;
+}
+.form-input, .form-select, .form-textarea {
+    width: 270px;
+    padding: 8px 10px;
+    border: 1px solid #cfd8dc;
+    border-radius: 4px;
+    font-size: 14px;
+    background: #f9fbfc;
+    margin-right: 14px;
+}
+.form-textarea { height: 70px; }
+.form-input:focus, .form-select:focus, .form-textarea:focus {
+    border-color: #385170;
+    outline: none;
+}
+
+/* 검색박스 */
+.search-box {
+    display: flex;
+    justify-content: flex-end;
+    margin: 12px 160px 25px 0;
+}
+.search-input {
+    width: 220px;
+    border: 1px solid #b1bfc7;
+    border-radius: 4px;
+    padding: 7px 13px;
+    font-size: 14px;
+    background: #f7fafc;
+    margin-right: 8px;
+}
+.search-btn {
+    background: #385170;
+    color: #fff;
+    border: none;
+    padding: 7px 16px;
+    border-radius: 4px;
+    font-size: 14px;
+    cursor: pointer;
+}
+.search-btn:hover { background: #293c53; }
+
+/* 페이징 (예시) */
+.paging {
+    text-align: center;
+    margin: 24px 0 8px 0;
+}
+.paging a, .paging strong {
+    display: inline-block;
+    padding: 6px 12px;
+    margin: 0 2px;
+    border-radius: 3px;
+    color: #385170;
+    font-weight: 500;
+    background: #f0f4f7;
+    text-decoration: none;
+    transition: background 0.16s;
+}
+.paging a:hover {
+    background: #c6d1df;
+}
+.paging strong {
+    background: #385170;
+    color: #fff;
+}
+
+/* 반응형 */
+@media (max-width: 1200px) {
+    .table {
+        min-width: 800px;
+        font-size: 13px;
+    }
+    .table th, .table td {
+        padding: 7px 7px;
+    }
+    .search-box { margin-right: 25px; }
+}
+
+@media (max-width: 900px) {
+    .table {
+        min-width: 500px;
+        font-size: 12px;
+    }
+    .form-label, .form-input, .form-select { width: 100px !important; }
+    .search-box { margin-right: 0; }
+}

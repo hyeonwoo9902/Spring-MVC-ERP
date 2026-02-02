@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="s">
+
+	<select id="sales_list" resultType="vo.SalesVO"
+		parameterType="map">
+		SELECT
+		sp.sales_id,
+		sp.user_id,
+		sp.sales_date,
+		sp.sales_price,
+		ue.user_name,
+		b.business_product,
+		b.business_name,
+		(SELECT ROUND(NVL(AVG(sp2.sales_price), 0))
+		FROM sales_performance sp2
+		WHERE sp2.user_id = sp.user_id) AS expected_price,
+		(SELECT ROUND(
+		NVL(sp.sales_price, 0) /
+		NULLIF(NVL(AVG(sp2.sales_price), 0), 0) * 100, 2)
+		FROM sales_performance sp2
+		WHERE sp2.user_id = sp.user_id) AS achievement_rate
+		FROM sales_performance sp
+		JOIN user_employees ue ON sp.user_id = ue.user_id
+		LEFT JOIN b_to_b b ON sp.user_id = b.user_id
+		<trim prefix="WHERE" prefixOverrides="AND | OR">
+			<if test="user_id != null and user_id != ''">
+				AND sp.user_id LIKE '%' || #{user_id} || '%'
+			</if>
+			<if test="user_name != null and user_name != ''">
+				AND ue.user_name LIKE '%' || #{user_name} || '%'
+			</if>
+			<if test="business_name != null and business_name != ''">
+				AND b.business_name LIKE '%' || #{business_name} || '%'
+			</if>
+			<if test="start_date != null and start_date != ''">
+				AND sp.sales_date &gt;= TO_DATE(#{start_date}, 'YYYY-MM-DD')
+			</if>
+			<if test="end_date != null and end_date != ''">
+				AND sp.sales_date &lt;= TO_DATE(#{end_date}, 'YYYY-MM-DD')
+			</if>
+		</trim>
+		<choose>
+			<when test="column != null and order != null">
+				ORDER BY
+				<choose>
+					<when test="column == 'sales_price'">sp.sales_price</when>
+					<when test="column == 'achievement_rate'">
+						(SELECT ROUND(NVL(sp.sales_price, 0) /
+						NULLIF(NVL(AVG(sp2.sales_price), 0), 0) * 100, 2)
+						FROM sales_performance sp2 WHERE sp2.user_id = sp.user_id)
+					</when>
+					<otherwise>sp.sales_date</otherwise>
+				</choose>
+				<choose>
+					<when test="order == 'desc'">DESC</when>
+					<otherwise>ASC</otherwise>
+				</choose>
+			</when>
+			<otherwise>
+				ORDER BY sp.sales_date DESC
+			</otherwise>
+		</choose>
+	</select>
+
+	<select id="selectUser" resultType="vo.User_employeesVO">
+		select user_id, user_name, department_id
+		from user_employees
+		where department_id = 50
+		order by user_id
+	</select>
+	
+	
+	<!-- 추가 -->
+	<select id="select_order_all" resultType="vo.SaleorderVO">
+		select * from sales_ordering
+	</select>
+
+	<select id="select_order_detail_all" parameterType="String" resultType="vo.SaleorderdetVO">
+		select * from sales_order_detail where order_id = #{order_id}
+	</select>
+</mapper>

@@ -1,0 +1,100 @@
+/* 연구개발 등록/수정 폼 CSS */
+
+/* 메인 페이지 영역 */
+#main_page {
+    margin-left: 200px;   /* 사이드바와 겹치지 않게 */
+    padding: 40px 30px;
+    min-height: 100vh;
+    background: #fff;
+}
+
+/* 폼 제목 */
+#main_page h2 {
+    margin-bottom: 30px;
+    font-size: 26px;
+    color: #1a237e;
+    text-align: center;
+}
+
+/* 테이블 스타일 */
+#main_page table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #fafbfc;
+    margin: 0 auto;
+    max-width: 600px;
+}
+
+#main_page td {
+    padding: 12px 10px;
+    border-bottom: 1px solid #e0e0e0;
+    font-size: 15px;
+    color: #333;
+}
+
+#main_page tr:last-child td {
+    border-bottom: none;
+}
+
+/* 입력 요소 */
+#main_page input[type="text"],
+#main_page input[type="password"],
+#main_page input[type="number"],
+#main_page input[type="email"],
+#main_page select,
+#main_page textarea {
+    width: 100%;
+    padding: 9px 7px;
+    font-size: 15px;
+    border: 1px solid #b0bec5;
+    border-radius: 4px;
+    background: #f6f8fc;
+    transition: border 0.2s;
+    box-sizing: border-box;
+    resize: none;
+}
+
+#main_page textarea {
+    min-height: 80px;
+}
+
+#main_page input:focus,
+#main_page select:focus,
+#main_page textarea:focus {
+    border: 1.5px solid #3973d1;
+    outline: none;
+    background: #fff;
+}
+
+/* 버튼 스타일 */
+#main_page input[type="submit"],
+#main_page input[type="button"] {
+    padding: 10px 34px;
+    font-size: 16px;
+    margin: 0 8px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    background: #2851a3;
+    color: #fff;
+    transition: background 0.15s;
+}
+
+#main_page input[type="submit"]:hover,
+#main_page input[type="button"]:hover {
+    background: #0d265d;
+}
+
+@media (max-width: 700px) {
+    #main_page {
+        margin-left: 0;
+        padding: 10px 2vw;
+    }
+    #main_page table {
+        max-width: 98vw;
+        font-size: 13px;
+    }
+    #main_page h2 {
+        font-size: 19px;
+    }
+}

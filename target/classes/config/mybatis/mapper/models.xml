@@ -1,0 +1,172 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="models">
+
+    <!-- 전체 model_id 조회 -->
+    <select id="selectAllIds" resultType="string">
+        SELECT model_id FROM models ORDER BY model_id
+    </select>
+
+    <!-- 카테고리, 시리즈 -->
+    <select id="select_categories" resultType="vo.CategoriesVO">
+        SELECT * FROM categories
+    </select>
+
+    <select id="select_series" parameterType="String" resultType="vo.SeriesVO">
+        SELECT * FROM series WHERE category_id = #{category_id}
+    </select>
+
+    <!-- 모델 등록 -->
+    <insert id="insert_item" parameterType="vo.ModelVO">
+        INSERT INTO models
+        VALUES (
+            'mod_' || LPAD(seq_model_id.nextval, 5, 0),
+            #{series_id},
+            #{model_name},
+            #{model_info}
+        )
+    </insert>
+
+    <!-- 모델명 키워드 검색 -->
+    <select id="search_models" parameterType="String" resultType="vo.ModelVO">
+        SELECT * FROM models
+        WHERE LOWER(model_name) LIKE '%' || LOWER(#{keyword}) || '%'
+    </select>
+
+    <!-- 악세사리 등록 -->
+    <insert id="insert_acc" parameterType="vo.AccVO">
+        INSERT INTO accessories
+        VALUES (
+            'acc_' || LPAD(seq_accessories.nextval, 5, 0),
+            #{accessories_name},
+            #{accessories_info},
+            #{model_id}
+        )
+    </insert>
+
+    <!-- 전체 모델, 악세사리 조회 -->
+    <select id="select_model_all" resultType="vo.ModelVO">
+        SELECT * FROM models
+    </select>
+
+    <select id="select_acc_all" resultType="vo.AccVO">
+        SELECT * FROM accessories
+    </select>
+
+    <!-- 모델 페이징 -->
+    <select id="selectPagedModels" resultType="vo.ModelVO">
+        SELECT * FROM (
+            SELECT ROWNUM rnum, A.* FROM (
+                SELECT * FROM models ORDER BY model_id
+            ) A
+            WHERE ROWNUM &lt;= #{end}
+        )
+        WHERE rnum &gt;= #{start}
+    </select>
+
+    <select id="countModels" resultType="int">
+        SELECT COUNT(*) FROM models
+    </select>
+
+    <!-- 악세사리 페이징 -->
+    <select id="selectPagedAccessories" resultType="vo.AccVO">
+        SELECT * FROM (
+            SELECT ROWNUM rnum, A.* FROM (
+                SELECT * FROM accessories ORDER BY accessories
+            ) A
+            WHERE ROWNUM &lt;= #{end}
+        )
+        WHERE rnum &gt;= #{start}
+    </select>
+
+    <select id="countAccessories" resultType="int">
+        SELECT COUNT(*) FROM accessories
+    </select>
+
+    <!-- VW_MODEL_INFO 페이징 -->
+    <select id="select_model_list" parameterType="map" resultType="vo.ModelInfoViewVO">
+        SELECT * FROM (
+            SELECT ROWNUM AS rnum, A.* FROM (
+                SELECT * FROM VW_MODEL_INFO ORDER BY model_id
+            ) A
+            WHERE ROWNUM &lt;= #{endRow}
+        )
+        WHERE rnum &gt;= #{startRow}
+    </select>
+
+    <select id="get_model_total_count" resultType="int">
+        SELECT COUNT(*) FROM VW_MODEL_INFO
+    </select>
+
+    <!-- VW_MODEL_INFO 검색 + 페이징 -->
+    <select id="search_model_paging" parameterType="map" resultType="vo.ModelInfoViewVO">
+        SELECT * FROM (
+            SELECT ROWNUM AS rnum, A.* FROM (
+                SELECT * FROM VW_MODEL_INFO
+                WHERE ${sel_type} LIKE '%' || #{search_text} || '%'
+                ORDER BY model_id
+            ) A
+            WHERE ROWNUM &lt;= #{endRow}
+        )
+        WHERE rnum &gt;= #{startRow}
+    </select>
+
+    <select id="search_model_count" parameterType="map" resultType="int">
+        SELECT COUNT(*) FROM VW_MODEL_INFO
+        WHERE ${sel_type} LIKE '%' || #{search_text} || '%'
+    </select>
+
+    <!-- VW_ACC_INFO 페이징 + 검색 -->
+    <select id="selectAccListByRange" parameterType="map" resultType="vo.AccInfoViewVO">
+        SELECT * FROM (
+            SELECT ROWNUM AS rnum, A.* FROM (
+                SELECT * FROM vw_acc_info ORDER BY accessories_id
+            ) A
+            WHERE ROWNUM &lt;= #{endRow}
+        )
+        WHERE rnum &gt;= #{startRow}
+    </select>
+
+    <select id="getAccCount" parameterType="map" resultType="int">
+        SELECT COUNT(*) FROM vw_acc_info
+    </select>
+
+    <select id="searchAccPage" parameterType="map" resultType="vo.AccInfoViewVO">
+        SELECT * FROM (
+            SELECT ROWNUM AS rnum, A.* FROM (
+                SELECT * FROM vw_acc_info
+                WHERE ${sel_type} LIKE '%' || #{search_text} || '%'
+                ORDER BY accessories_id
+            ) A
+            WHERE ROWNUM &lt;= #{endRow}
+        )
+        WHERE rnum &gt;= #{startRow}
+    </select>
+
+    <select id="searchAccTotalCount" parameterType="map" resultType="int">
+        SELECT COUNT(*) FROM vw_acc_info
+        WHERE ${sel_type} LIKE '%' || #{search_text} || '%'
+    </select>
+    
+    <!-- 페이징처리 -->
+		<select id="search_model_paged" parameterType="map" resultType="vo.ModelVO">
+		    SELECT * FROM (
+		        SELECT ROWNUM AS rnum, A.* FROM (
+		            SELECT * FROM models
+		            WHERE LOWER(model_name) LIKE '%' || LOWER(#{keyword}) || '%'
+		            ORDER BY model_id
+		        ) A
+		        WHERE ROWNUM &lt;= #{offset} + #{limit}
+		    )
+		    WHERE rnum &gt; #{offset}
+		</select>
+		
+		<select id="count_model_by_keyword" parameterType="String" resultType="int">
+		    SELECT COUNT(*) FROM models
+		    WHERE LOWER(model_name) LIKE '%' || LOWER(#{keyword}) || '%'
+		</select>
+		
+</mapper>

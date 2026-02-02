@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="s">
+
+	<select id="selectSalesCheckList" resultType="sales_check">
+  	  SELECT
+	    so.order_id,
+	    btb.business_name,
+	    so.order_day,
+	    m.model_id,
+	    m.model_name,
+	    so.amount,
+	    so.rsq_amount,
+	    NVL(mon_inv.month_inv_amount, 0) AS current_stock,
+	    CASE
+	      WHEN NVL(mon_inv.month_inv_amount, 0) &lt; NVL(so.rsq_amount, 0)
+	      THEN '생산필요'
+	      ELSE '생산불필요'
+	    END AS prod_status,
+	    so.remark
+	  FROM sales_ordering so
+	  JOIN b_to_b btb ON so.business_id = btb.business_id
+	  LEFT JOIN models m ON regexp_substr(DBMS_LOB.SUBSTR(so.remark, 4000, 1), 'mod_[0-9]{5}') = m.model_id
+	  LEFT JOIN inventory inv ON m.model_id = inv.model_id
+	  LEFT JOIN monthly_inventory mon_inv ON inv.month_inv_idx = mon_inv.month_inv_idx
+	  WHERE m.model_id IS NOT NULL
+	    AND m.model_id >= 'mod_02800'
+	  ORDER BY so.order_day DESC
+	</select>
+
+
+</mapper>

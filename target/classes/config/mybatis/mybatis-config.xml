@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE configuration PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "HTTP://mybatis.org/dtd/mybatis-3-config.dtd">
+
+<configuration>
+	<settings>
+		<setting name="cacheEnabled" value="false" />
+		<setting name="useGeneratedKeys" value="true" />
+		<setting name="defaultExecutorType" value="REUSE" />
+	</settings>
+	
+	<typeAliases>
+	 	 <typeAlias type="vo.User_employeesVO" alias="user_emp"/>	 	
+	 	 <typeAlias type="vo.JogicVO" alias="jogic"/>	 	
+	 	 <typeAlias type="vo.Emc_listVO" alias="emc"/>	 	
+	 	 <typeAlias type="vo.VacationVO" alias="vac"/>	 	 	
+	 	 <typeAlias type="vo.RmaVO" alias="rma"/>	 	
+	 	 <typeAlias type="vo.RdVO" alias="rd"/>	 
+	 	 <typeAlias type="vo.PurchaseOrderVO" alias="po"/>
+		 <typeAlias type="vo.PurchaseCostViewVO" alias="cost"/>	
+		 <typeAlias type="vo.TodoVO" alias="Todo"/>	
+		 <typeAlias type="vo.SalesVO" alias="Sales"/>	
+	 	 <typeAlias type="vo.PurchaseCostViewVO" alias="cost"/>
+	 	 <typeAlias type="vo.QualityVO" alias="quality"/>
+	 	 <typeAlias type="vo.EstimatewriterVO" alias="estimatewriter"/>
+	 	 <typeAlias type="vo.TechnicalVO" alias="technical"/>
+	 	 <typeAlias type="vo.VisitsupportVO" alias="visitsupport"/>
+	 	 <typeAlias type="vo.PurchaseCompleteCheckVO" alias="po_check" />
+	 	 <typeAlias type="vo.SaleorderVO" alias="saleorder" />
+	 	 <typeAlias type="vo.SaleorderdetVO" alias="saleorderdet" />
+	 	 <typeAlias type="vo.MonthlyInventoryVO" alias="monthly_inventory" />
+	 	 <typeAlias type="vo.SalesCheckVO" alias="sales_check" />
+	 	 <typeAlias type="vo.DeliveryVO" alias="delivery" />
+	 	 <typeAlias type="vo.PurchaseCompleteCheckVO" alias="po_check" />
+	 	 <typeAlias type="vo.QaVO" alias="qa" />
+	 	
+	 	
+	</typeAliases>
+	
+	<mappers>
+		<mapper resource="config/mybatis/mapper/Useremployees.xml" />
+		<mapper resource="config/mybatis/mapper/Emc_list.xml" />
+		<mapper resource="config/mybatis/mapper/vacation.xml" />
+		<mapper resource="config/mybatis/mapper/rma.xml" />
+		<mapper resource="config/mybatis/mapper/rd.xml" />
+		<mapper resource="config/mybatis/mapper/pr.xml" />
+		<mapper resource="config/mybatis/mapper/po.xml" />
+		<mapper resource="config/mybatis/mapper/todo.xml"/>
+		<mapper resource="config/mybatis/mapper/models.xml"/>
+		<mapper resource="config/mybatis/mapper/btob.xml"/>
+		<mapper resource="config/mybatis/mapper/sales.xml"/>
+		<mapper resource="config/mybatis/mapper/quality.xml" />
+		<mapper resource="config/mybatis/mapper/estimatewriter.xml" />
+		<mapper resource="config/mybatis/mapper/technical.xml" />
+		<mapper resource="config/mybatis/mapper/visitsupport.xml" />
+		<mapper resource="config/mybatis/mapper/saleorder.xml" />
+		<mapper resource="config/mybatis/mapper/saleorderdet.xml" />
+		<mapper resource="config/mybatis/mapper/sales_check.xml"/>
+		<mapper resource="config/mybatis/mapper/delivery.xml"/>
+		<mapper resource="config/mybatis/mapper/production.xml" />
+		<mapper resource="config/mybatis/mapper/qa.xml" />
+		<mapper resource="config/mybatis/mapper/material.xml" />
+	</mappers>
+</configuration>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

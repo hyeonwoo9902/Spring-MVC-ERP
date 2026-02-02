@@ -1,0 +1,87 @@
+@charset "UTF-8";
+
+/* ===== 공통 레이아웃 ===== */
+.main {
+  display: flex;
+  min-height: 100vh;
+}
+
+.content {
+  flex: 1;
+  padding: 20px;
+  background: #f8f9fa;
+}
+
+/* ===== 제목바 ===== */
+.page-titlebar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #4a5568;
+  color: #fff;
+  padding: 10px 20px;
+  border-radius: 4px;
+  margin-bottom: 8px;
+}
+.page-titlebar h2 {
+  margin: 0;
+  font-size: 18px;
+}
+.page-titlebar .btn-group .text-link {
+  color: #fff;
+  font-size: 14px;
+  cursor: pointer;
+  padding: 0;
+  text-decoration: none;
+}
+
+
+/* ===== 검색 영역 ===== */
+.filter-box {
+  background: #fff;
+  border: 1px solid #ddd;
+  padding: 15px;
+  margin-bottom: 8px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 10px;
+}
+.filter-box .form-group {
+  display: flex;
+  flex-direction: column;
+}
+.filter-box label {
+  font-size: 13px;
+  margin-bottom: 4px;
+}
+.filter-box input,
+.filter-box select {
+  padding: 6px;
+  border: 1px solid #ccc;
+  border-radius: 3px;
+  font-size: 14px;
+}
+
+/* ===== 테이블 영역 ===== */
+.table-wrap {
+  background: #fff;
+  border: 1px solid #ddd;
+  max-height: 400px;
+  overflow-y: auto;
+}
+.table-wrap table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.table-wrap th, .table-wrap td {
+  border: 1px solid #ddd;
+  padding: 6px;
+  font-size: 13px;
+  text-align: center;
+}
+.table-wrap thead th {
+  position: sticky;
+  top: 0;
+  background: #f1f1f1;
+  z-index: 1;
+}
